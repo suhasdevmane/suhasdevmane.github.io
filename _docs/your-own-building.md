@@ -1,14 +1,18 @@
 ---
-title: Use Your Own Building
-description: "Replace the test buildings with your own, from an identity to a verified first answer."
+title: Use Your Own Building, in Files
+description: "The same work as in the console, done in files: identity, Turtle, registry, checks before a start."
 layout: post
 category: docs
 permalink: /docs/your-own-building/
 date: 2026-07-11
 ---
 
-This page takes you from a fresh clone to your own building answering questions. It is for
-someone with a building model (or the knowledge to write one) and a database of readings. It
+> **Prefer the browser?** [Set up a new building]({{ '/docs/new-building/' | relative_url }}) does all of
+> this in the admin console, with spreadsheets instead of Turtle and exports instead of a database. This
+> page is for those who keep the building's files themselves, for example in version control.
+
+This page takes you from a fresh clone to your own building answering questions, working in files. It
+is for someone with a building model (or the knowledge to write one) and a database of readings. It
 covers choosing an identity, creating the building's files, connecting its data, starting it, and
 checking both halves of the answer path.
 
@@ -88,19 +92,22 @@ with `http://example.org/` as unset.
 
 ## Step 2: create your building's set
 
-In a fresh clone no building is active: the repository holds `bldg1/`, `bldg2/` and `bldg3/`, a
-`docker-compose.bldg<N>.yml` for each, and `.env<N>.example` templates. Create a fourth set beside
-them, so the fixtures stay intact:
+One command makes the whole set beside the test buildings, which stay as they are:
 
 ```bash
-mkdir -p riverside/documents
-cp bldg1/Brick_v1.4.ttl "bldg1/Brick+extensions.ttl" riverside/
-cp docker-compose.bldg1.yml docker-compose.riverside.yml
-cp .env1.example .env.riverside
+python scripts/new_building.py riverside --name "Riverside House" \
+    --namespace "http://riverside.example/building#" --timezone Europe/London \
+    --unit "temperature=°C"
 ```
 
-If `bldg1` is the active building at the time, copy from `input/` and `docker-compose.yml`
-instead. On Windows PowerShell use `New-Item -ItemType Directory` and `Copy-Item`.
+| It makes | With |
+|---|---|
+| `riverside/` | `building.yaml`, `database_registry.yaml`, `env.building`, an example model, an empty form for what the building does by itself, the Brick vocabulary, and a `README.md` that says what goes where |
+| `.env.riverside` | the identity, a new random password for every part, and the language model that another building on this computer uses (or Ollama) |
+| `docker-compose.riverside.yml` | the services, with the publisher of made-up readings switched off |
+
+Nothing that exists is overwritten and nothing is started. `--unit` gives the unit of sensors that state
+none; it can be repeated. What follows explains the files, so that you can change them.
 
 ### `riverside/building.yaml`
 
@@ -113,18 +120,19 @@ timezone: "Europe/London"
 
 storage:
   databases:
+    - readings
     - riverside_iaq
 ```
 
-`storage.databases` lists the database keys whose adapters are built (Step 4). The demonstration
-buildings' `building.yaml` files show the other optional blocks (actuation, floor-plan aliases,
-evidence policy).
+`storage.databases` lists the database keys whose adapters are built (Step 4); `readings` is the store
+that is part of OntoSage. The demonstration buildings' `building.yaml` files show the other optional
+blocks (actuation, floor-plan aliases, evidence policy).
 
 ### `.env.riverside`
 
-Set the identity, the time-series database and every secret. The template marks each credential
-`CHANGE-ME`, and with `STRICT_SECRETS=true` the orchestrator refuses to start while any credential
-is still a placeholder or a shipped default.
+The identity and the passwords are filled in. Add the account of your own database if you use one.
+With `STRICT_SECRETS=true` the orchestrator refuses to start while any credential is still a placeholder
+or a shipped default.
 
 ```bash
 BUILDING_ID=riverside
@@ -136,9 +144,6 @@ MYSQL_DATABASE=riverside_sensordb
 COMPOSE_PROJECT_NAME=ontosage_riverside
 ```
 
-Set `SECRET_KEY` to a random value. The compose file passes it to the orchestrator, unless
-`ONTOSAGE_SECRET_KEY` is also set, which then takes its place.
-
 The model provider (`MODEL_PROVIDER`, `OLLAMA_MODEL` and related keys) and the admin account
 (`ADMIN_USERNAME`, `ADMIN_PASSWORD`) are covered in
 [Configuration]({{ '/docs/configuration/' | relative_url }}). Every `.env*` file is ignored by
@@ -146,8 +151,8 @@ git; keep it that way.
 
 ### `riverside/env.building`
 
-Copy the same seven identity lines into `riverside/env.building`. It travels with the folder, so a
-parked building still says which building it is.
+The same identity lines, in the folder itself, so a building that waits still says which one it is. If
+you change the identity, change it here too.
 
 ---
 
@@ -162,16 +167,16 @@ OntoSage reads the classes you already use. A model written in Brick needs the l
 TTL rules that matter are the ones in that tutorial (the `bldg:` prefix, labels people can name,
 IRIs for relations, and one complete reference per point).
 
-Before you go further, run the offline check against the folder, from the repository root with
-the orchestrator's Python requirements installed (`pip install -r orchestrator/requirements.txt`):
+Before you go further, have the folder read back to you, from the repository root with the
+orchestrator's Python requirements installed (`pip install -r orchestrator/requirements.txt`):
 
 ```bash
-STRICT_SECRETS=false python scripts/swap_building.py --to riverside --dry-run --input-root .
+python scripts/read_back.py riverside
 ```
 
-It must report the TTL files as validated, with no `[FAIL]` line. `STRICT_SECRETS=false` lets the
-script load OntoSage's settings before `.env` holds real secrets; it affects this command only.
-In PowerShell, run `$env:STRICT_SECRETS = "false"` first.
+It lists what was understood of every file (floors, rooms, equipment, sensors with their units, records,
+documents) and what cannot be used, the most important first. Nothing has to run, and nothing is
+changed. Run it again after every change.
 
 ---
 
@@ -206,27 +211,21 @@ Store times in UTC. The database must be reachable from the orchestrator contain
 demonstration compose file points `MYSQL_HOST` at `host.docker.internal`, which is the Docker
 host.
 
-You can also register connections and sensors later from the admin console's Databases tab,
-without editing these files; see
-[Onboard a Building]({{ '/docs/onboarding-building/#onboard-through-the-admin-console' | relative_url }}).
+You can also add connections and sensors later on the console's Databases page, without editing
+these files; see
+[How a building is kept]({{ '/docs/onboarding-building/#onboard-through-the-admin-console' | relative_url }}).
 
-**Remove the demonstration publisher for a real building.** The compose file you copied contains
-a `data-publisher` service that writes generated readings so the fixtures have recent data.
-Delete that service from `docker-compose.riverside.yml` so nothing synthetic is ever written into
-your store.
+The compose file has a `data-publisher` service that writes generated readings for the test
+buildings. `new_building.py` switched it off for yours, so nothing synthetic is written into your store.
 
 ---
 
 ## Step 5: activate and start
 
-Activation is the rename described in
-[Onboard a Building]({{ '/docs/onboarding-building/#activate-park-and-swap-buildings' | relative_url }}).
-If another building is active, stop it and park it first. Then:
+If another building is running, stop it first with `docker compose down`. Then:
 
 ```bash
-mv riverside input
-mv .env.riverside .env
-mv docker-compose.riverside.yml docker-compose.yml
+python scripts/use_building.py riverside
 
 docker compose up -d
 curl -s http://127.0.0.1:8000/health      # repeat until it returns 200
@@ -240,8 +239,10 @@ start-up check and the log names it:
 docker compose logs --tail=50 orchestrator | grep ttl_validator
 ```
 
-To switch back to a demonstration building later, park your set as `riverside/`,
-`.env.riverside` and `docker-compose.riverside.yml` and activate the other.
+`use_building.py` puts the building that was active back in its own folder and takes yours out. What it
+renames is described in
+[How a building is kept]({{ '/docs/onboarding-building/#activate-park-and-swap-buildings' | relative_url }}).
+To switch back later, run it with the other building's name.
 
 ---
 
@@ -255,9 +256,9 @@ Half (a), the graph:       "How many temperature sensors are in this building?"
 Half (b), the readings:    "What is the temperature in Room 1.01 right now?"
 ```
 
-Then compare declared and populated sensors. The Ontology tab's **Sensor data coverage** line
-states how many datasource-linked sensors have readings and how many reported in the last 24
-hours; each connection's **Verify** button on the Databases tab gives the same figures per store.
+Then compare the sensors of the model with those that have readings. The console's **Get started**
+and **Readings** pages say how many of them have readings and how many reported in the last 24
+hours; each connection's **Verify** button on the Databases page gives the same figures for one store.
 A sensor that is in the graph and never has readings has a wrong `ref:hasTimeseriesId`, a wrong
 `ref:storedAt` key, or no rows. The SPARQL checks in
 [Write TTL]({{ '/docs/write-ttl/#check-your-graph-with-sparql' | relative_url }}) find which.
@@ -268,7 +269,7 @@ A sensor that is in the graph and never has readings has a wrong `ref:hasTimeser
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The orchestrator keeps restarting; the log mentions `@prefix bldg:` | A TTL file without the prefix, or with a namespace that differs from `building.yaml` (often a trailing `#`) | Make them identical; run the dry-run check; start again |
+| The orchestrator keeps restarting; the log mentions `@prefix bldg:` | A TTL file without the prefix, or with a namespace that differs from `building.yaml` (often a trailing `#`) | Make them identical; run `read_back.py`; start again |
 | The orchestrator refuses to start and lists secrets | `STRICT_SECRETS=true` and a credential is still `CHANGE-ME` or a default | Set real values in `.env` |
 | Structural questions work; readings never do | Missing `ref:storedAt`, a key not in `database_registry.yaml` or not in `storage.databases`, a wrong identifier, or no rows | Run the SPARQL checks; check the key in both YAML files |
 | Answers mention a building you never loaded | A reused `BUILDING_ID` whose `volumes/<id>/` still holds the old graph | Use a new id, or stop the stack and delete that folder |
@@ -280,20 +281,13 @@ A sensor that is in the graph and never has readings has a wrong `ref:hasTimeser
 
 ---
 
-## Prefer clicking to editing?
-
-Identity, TTL upload, database connections, sensor registration, capabilities, documents and
-floor plans can all be set from the admin console at `http://127.0.0.1:3001`, with every change
-saved to the active building's `input/` folder. The console still needs an active building to
-attach to, so Steps 1, 2 and 5 come first: an identity, a set of files, and a running stack. See
-[Onboard a Building]({{ '/docs/onboarding-building/' | relative_url }}) and
-[Admin Console]({{ '/docs/admin-console/' | relative_url }}).
-
 ## See also
 
+- [Set up a new building]({{ '/docs/new-building/' | relative_url }}): the same in the browser.
+- [Files of a building]({{ '/docs/building-files/' | relative_url }}): every file and what it may contain.
 - [Quick Start]({{ '/docs/quickstart/' | relative_url }}): run a demonstration building first.
 - [Write TTL for Your Building]({{ '/docs/write-ttl/' | relative_url }}): the graph, step by step.
 - [Edit TTL in a Running System]({{ '/docs/edit-ttl/' | relative_url }}): changing it later.
-- [Onboard a Building]({{ '/docs/onboarding-building/' | relative_url }}): swapping, console onboarding, readiness.
+- [How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}): switching, the start-up check, readiness.
 - [Configuration]({{ '/docs/configuration/' | relative_url }}): every environment variable.
 - [OCBV Schema]({{ '/docs/ocbv-schema/' | relative_url }}): the capability vocabulary.

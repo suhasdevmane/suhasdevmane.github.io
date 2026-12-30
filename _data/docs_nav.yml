@@ -8,10 +8,12 @@
 - title: Start here
   key: start
   icon: fa-rocket
-  blurb: What OntoSage is, how to run it, and what people ask it.
+  blurb: What OntoSage is, how to run it for your building, and how to ask it.
   items:
     - url: /docs/introduction/
     - url: /docs/quickstart/
+    - url: /docs/new-building/
+    - url: /docs/using-ontosage/
     - url: /docs/stakeholder-guide/
 
 - title: How it answers
@@ -20,6 +22,7 @@
   blurb: What happens between a question and its answer.
   items:
     - url: /docs/how-it-answers/
+    - url: /docs/lookups/
     - url: /docs/answer-lanes/
     - url: /docs/checks-and-honesty/
     - url: /docs/conversation/
@@ -28,8 +31,11 @@
 - title: Your building
   key: building
   icon: fa-building-o
-  blurb: Model a building, connect its readings and bring it online.
+  blurb: The console, the files of a building, its registers, model and readings.
   items:
+    - url: /docs/admin-console/
+    - url: /docs/building-files/
+    - url: /docs/registers/
     - url: /docs/your-own-building/
     - url: /docs/onboarding-building/
     - url: /docs/write-ttl/
@@ -53,10 +59,9 @@
 - title: Run and operate
   key: operate
   icon: fa-cogs
-  blurb: Services, the admin console, settings and access control.
+  blurb: Services, settings and access control.
   items:
     - url: /docs/architecture/
-    - url: /docs/admin-console/
     - url: /docs/configuration/
     - url: /docs/security-rbac/
 

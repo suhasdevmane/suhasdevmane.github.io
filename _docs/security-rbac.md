@@ -79,8 +79,8 @@ offender. See [Configuration]({{ '/docs/configuration/' | relative_url }}) for t
 for `SECRET_KEY`, which the compose files pass from `.env` (or from `ONTOSAGE_SECRET_KEY` when that
 is set). Secrets are masked when settings are printed and in the console's `.env` editor.
 
-![Admin console sign-in modal]({{ '/admin-portal-screenshots/00-login.png' | relative_url }})
-*The admin console's sign-in. Admin tabs need an account with `system:admin`.*
+![Admin console sign-in modal]({{ '/assets/images/screenshots/console-signin.png' | relative_url }})
+*The admin console's sign-in. Its pages need an account with `system:admin`.*
 
 ## Roles and permissions
 
@@ -147,7 +147,7 @@ What the permissions gate in practice:
 
 ## Managing users
 
-Accounts are managed on the admin console's **Users & Access** tab or through
+Accounts are managed on the admin console's **Users & Access** page or through
 `/api/v1/admin/users`. Creating an account takes a user name, a password of 12 or more
 characters and a role. A password reset ends all of that user's active sessions.
 
@@ -156,8 +156,11 @@ next login: the role is stored in the session. For people who chat through Open 
 identity forwarding on (below), the role is looked up on every request, so a change applies to
 their next question.
 
-If `OPENWEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD` name an existing Open WebUI admin,
-creating an OntoSage account also creates the matching Open WebUI account.
+The console and the chat keep their accounts in two places, and OntoSage keeps them the same. With
+`OPENWEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD` set, Open WebUI makes that administrator at its
+first start and closes its sign-up. An account that is made in the console is made in the chat too, a new
+password is set in both, and a deleted account is deleted in both, with its conversations. When the chat
+cannot be reached, the console says that only its own side was changed.
 
 ## Who is asking in the chat interface
 
@@ -222,7 +225,7 @@ Rules, from `orchestrator/services/admin_config.py`:
   whose wording matches a source's keywords. A matching question from a role without access is
   declined with a message saying the role does not have access to that source.
 
-The console's **Users & Access** tab edits this file (`PUT /api/v1/admin/role-access`), and a
+The console's **Users & Access** page edits this file (`PUT /api/v1/admin/role-access`), and a
 change applies to the next question without a restart. The copy shipped in a building folder may
 be set for testing; review it before you deploy.
 
@@ -236,7 +239,7 @@ from the authenticated session, never from a persona. `PROTECT_ENFORCE` sets the
 |---|---|
 | `off` | The policies are never consulted. |
 | `shadow` (code default) | Each verdict is logged as `[protect] ...`; nothing is enforced. |
-| `on` | A denial returns a refusal without touching the database; a restriction (for example a coarser time resolution) is applied and stated in the answer. |
+| `on` | A denial returns a refusal without touching the database; a restriction (for example a coarser time resolution) is applied and stated in the answer: a question about this moment gets the average of the last allowed period. See [Looking things up]({{ '/docs/lookups/' | relative_url }}#when-an-access-rule-limits-how-fine-readings-are). |
 
 ```mermaid
 %% caption: The three stages of PROTECT_ENFORCE. The role always comes from the session; the privacy lane refuses questions about a named person in every stage.
@@ -260,6 +263,22 @@ are also held to a minimum group size, so a count cannot reveal where one person
 Environmental readings keep the policy's resolution limits but not the group-size floor.
 Questions about where a named individual is ("Is the professor in her office right now?") are
 refused by a separate privacy lane whatever `PROTECT_ENFORCE` says.
+
+## What leaves the computer
+
+By default every part runs on your own computer, and readings, records and documents stay there. These
+settings send something out:
+
+| Setting | What is sent, and where |
+|---|---|
+| `MODEL_PROVIDER` other than `local` | The question, the conversation so far and the results of the lookups, to the model service you chose |
+| `EMBEDDING_PROVIDER=openai` | The text of the model, records and documents, to OpenAI, when the search index is made |
+| `WEB_SEARCH_ENABLED=true` (default) | The words of a general question that needs current information, to a web search service (DuckDuckGo, or Tavily with a key) |
+| `WEATHER_ENABLED=true` (default) | The name of the place asked about, to Open-Meteo |
+| `feeds.yaml`, `channels.yaml` | What you write there: requests for outside data, and alerts to an address of yours |
+
+Questions about the building do not go to the web search. To keep general questions in as well, set
+`LIVE_DATA_ENABLED=false` on the console's **Settings** page and restart the orchestrator.
 
 ## What is not protected
 
@@ -286,7 +305,7 @@ records the command. A real driver has to be configured explicitly in the `actua
 
 Every `POST`, `PUT`, `DELETE` or `PATCH` to `/api/v1/admin/*` or `/api/v1/datasources` is
 written to an audit log (user, role, method, path, status, trace id), shown on the console's
-**Audit** tab.
+**Audit** page.
 
 The analytics code executor runs model-written Python in a separate container on an internal
 Docker network with no route to the host or the internet, with time, memory and CPU limits.

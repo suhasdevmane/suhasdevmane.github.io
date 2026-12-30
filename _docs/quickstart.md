@@ -7,15 +7,20 @@ permalink: /docs/quickstart/
 date: 2026-07-02
 ---
 
-This page takes a fresh clone to a first answer using the bundled test building `bldg1`. Running
-your own building follows the same steps; see
-[Use your own building]({{ '/docs/your-own-building/' | relative_url }}).
+There are two ways to start.
+
+| You want to | Go to | Needs |
+|---|---|---|
+| Set up **your own building** | [Set up a new building]({{ '/docs/new-building/' | relative_url }}): four commands, then everything in the browser | Docker, a language model |
+| Look around a **building that is ready** | This page: `bldg1`, one of the three buildings in the repository | Docker, a language model, and MySQL 8 on the same computer |
+
+This page takes a fresh clone to a first answer with `bldg1`.
 
 ```mermaid
 %% caption: The steps on this page. Steps 1 to 3 are one-off; after them, docker compose up -d starts everything.
 flowchart LR
     P0["0 · Prerequisites<br/>Docker, MySQL,<br/>a model"] --> P1["1 · Activate<br/>bldg1 → input/"]
-    P1 --> P2["2 · Fill in<br/>.env"]:::check
+    P1 --> P2["2 · Look at<br/>.env"]:::check
     P2 --> P3[("3 · Prepare<br/>MySQL")]:::store
     P3 --> P4["4 · docker compose<br/>up -d"]
     P4 --> P5(["5 · Ask<br/>:3000 chat"]):::answer
@@ -29,8 +34,9 @@ flowchart LR
 
 | What | Why | Check |
 |---|---|---|
+| Git and Python 3.9 or later | To clone, and to run the two scripts on this page. They need no packages | `python --version` |
 | Docker Engine or Docker Desktop with Compose v2 | Every service except MySQL runs in Compose | `docker compose version` |
-| **MySQL 8 on the host**, port 3306 | Time-series readings. The MySQL service in the shipped compose file is commented out; the orchestrator reaches the host through `host.docker.internal:3306` | `mysql -h 127.0.0.1 -P 3306 -e "SHOW DATABASES"` |
+| **MySQL 8 on the host**, port 3306 | The readings of the three buildings in the repository are kept there. The orchestrator reaches the host through `host.docker.internal:3306`. A new building of your own does not need it: its readings go into the PostgreSQL that comes with OntoSage | `mysql -h 127.0.0.1 -P 3306 -e "SHOW DATABASES"` |
 | A language model | Reads the question and writes the reply. One of: Ollama on the host with `gpt-oss:20b` pulled (about 16 GB of GPU memory keeps it fully on the GPU), an OpenAI API key, or an Ollama Cloud key | `curl -s http://127.0.0.1:11434/api/tags` for Ollama |
 | Memory | GraphDB is given up to 8 GB of heap and the orchestrator container a limit of 8 GB (`ORCHESTRATOR_MEM_LIMIT`) | |
 
@@ -38,27 +44,30 @@ flowchart LR
 
 OntoSage serves one building at a time. The active building is whichever folder is named
 `input/`, with `.env` and `docker-compose.yml` beside it. A fresh clone has every building
-parked, so these do not exist yet. Activating is renaming:
+parked, so these do not exist yet. One script activates a building:
 
 ```bash
-git clone https://github.com/suhasdevmane/OntoSage.git
+git clone --branch development https://github.com/suhasdevmane/OntoSage.git
 cd OntoSage
-
-mv bldg1 input                                  # the building's data
-mv docker-compose.bldg1.yml docker-compose.yml  # its services
-cp .env1.example .env                           # its settings, with bldg1's identity filled in
+python scripts/use_building.py bldg1
 ```
 
-On Windows PowerShell:
+It prints what it did:
 
-```powershell
-Move-Item bldg1 input
-Move-Item docker-compose.bldg1.yml docker-compose.yml
-Copy-Item .env1.example .env
+```text
+made   .env1
+       from .env1.example, with passwords made for this computer
+       Its readings are in your own MySQL: give the account MYSQL_USER there
+       the password MYSQL_PASSWORD of this file
+       The console's user and password: ADMIN_USERNAME, ADMIN_PASSWORD in it;
+       the chat takes the same password, with admin@ontosage.local
+bldg1 -> input
+.env1 -> .env
+docker-compose.bldg1.yml -> docker-compose.yml
 ```
 
-`.env2.example` and `.env3.example` do the same for `bldg2` and `bldg3`. Your `.env` is ignored
-by git; only the templates are in the repository.
+`bldg2` and `bldg3` are activated the same way. Your `.env` is ignored by git; only the
+templates are in the repository.
 
 ```mermaid
 %% caption: Activating is renaming. A fresh clone has every building parked; the active one is whatever sits in input/, with docker-compose.yml and .env beside it.
@@ -74,50 +83,32 @@ flowchart LR
         direction TB
         in["input/"]:::answer
         dc["docker-compose.yml"]:::answer
-        env[".env<br/>secrets filled in"]:::check
+        env[".env<br/>with new passwords"]:::check
     end
-    b1 -- "mv" --> in
-    c1 -- "mv" --> dc
-    e1 -- "cp, then edit" --> env
+    b1 -- "renamed" --> in
+    c1 -- "renamed" --> dc
+    e1 -- "copied and<br/>filled in" --> env
 
     classDef check fill:#fffbeb,stroke:#d97706
     classDef answer fill:#e0f2fe,stroke:#0284c7
     classDef ext fill:#ffffff,stroke:#94a3b8,stroke-dasharray:5 4
 ```
 
-## 2. Fill in `.env`
+## 2. Look at `.env`
 
-The template ships with placeholders, and `STRICT_SECRETS=true` refuses to start while any of
-them remain. Set at least:
+The script has filled in every password and set the language model to Ollama on this computer
+(or to the model that another building in this clone uses). Open `.env` for three things:
 
-```bash
-# Choose the language model. The template says "hosted", a private GPU gateway;
-# use one of these instead:
-MODEL_PROVIDER=local                  # Ollama on this machine (OLLAMA_MODEL=gpt-oss:20b)
-# MODEL_PROVIDER=openai               # with OPENAI_API_KEY=<key>
-# MODEL_PROVIDER=cloud                # with OLLAMA_CLOUD_API_KEY=<key>
-EMBEDDING_PROVIDER=local              # bge-large-en-v1.5, built into the image
+| Setting | What to do |
+|---|---|
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Note them: this is your account for the console, and the password opens the chat too |
+| `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | Use them in step 3, or put in the ones your MySQL has already |
+| `MODEL_PROVIDER` | `local` is Ollama with `OLLAMA_MODEL=gpt-oss:20b`. For another service set `openai` with `OPENAI_API_KEY`, or `cloud` with `OLLAMA_CLOUD_API_KEY`. It can be changed later on the console's **AI & Models** page |
 
-# Secrets (replace every CHANGE-ME value)
-SECRET_KEY=<random string>
-POSTGRES_USER_PASSWORD=<password>
-GRAPHDB_PASSWORD=<password>
-PIPELINE_API_KEY=<random string>      # Open WebUI uses it to reach OntoSage
-
-# Your host MySQL account (see step 3)
-MYSQL_USER=ontosage
-MYSQL_PASSWORD=<password>
-MYSQL_DATABASE=sensordb
-
-# First admin account, created at startup if it does not exist
-ADMIN_USERNAME=<admin user name>
-ADMIN_PASSWORD=<12 or more characters>
-```
-
-`COOKIE_SECURE=false` is already set in the template, which is right for plain HTTP on
-localhost. Generate random strings with, for example,
-`python -c "import secrets; print(secrets.token_urlsafe(32))"`. Every setting is described on
-[Configuration]({{ '/docs/configuration/' | relative_url }}).
+If you copy a template by hand instead, replace every `CHANGE-ME` value: with
+`STRICT_SECRETS=true` the orchestrator refuses to start while one remains. A hand-made copy also
+answers in the older way, unless you add the values of `config/new_building_settings.txt`. Every
+setting is described on [Configuration]({{ '/docs/configuration/' | relative_url }}).
 
 ## 3. Prepare MySQL
 
@@ -126,7 +117,7 @@ insert rows, because synthetic data sources write their own tables:
 
 ```sql
 CREATE DATABASE sensordb;
-CREATE USER 'ontosage'@'%' IDENTIFIED BY '<password>';
+CREATE USER 'ontosage'@'%' IDENTIFIED BY '<MYSQL_PASSWORD of .env>';
 GRANT ALL PRIVILEGES ON sensordb.* TO 'ontosage'@'%';
 ```
 
@@ -157,18 +148,20 @@ curl -s http://127.0.0.1:8000/health | python -m json.tool
 ```
 
 `data.status` should read `healthy`, and `data.building_id` should be `bldg1`. If the
-orchestrator exits at once, its log names the cause: usually a remaining placeholder secret or a
+orchestrator exits at once, its log names the cause: usually a placeholder password, or a
 building identity that disagrees between `.env`, `input/building.yaml` and the Turtle prefixes.
 
 ## 5. Ask in the chat interface
 
-Open **Open WebUI** at `http://127.0.0.1:3000`. The first account created there becomes the
-Open WebUI administrator. The model `ontobot-pipeline` is preselected.
+Open **Open WebUI** at `http://127.0.0.1:3000` and sign in with the email in `OPENWEBUI_ADMIN_EMAIL`
+(`admin@ontosage.local` unless you changed it) and the value of `OPENWEBUI_ADMIN_PASSWORD`, which the
+setup script made the same as `ADMIN_PASSWORD`. This first account is made at the first start. Sign-up is
+off: accounts for other people are made in the console under **Users & Access**, and each works in the
+console and in the chat.
 
-Who you are to OntoSage depends on `TRUST_FORWARDED_USER`. With it on, Open WebUI forwards your
-email and OntoSage uses the role of the matching OntoSage account; an email it has not seen gets
-a new `readonly` account, which an admin can promote. With it off, everyone chats as one shared
-`readonly` identity. See [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}).
+The role of the account decides what it may see. That needs `TRUST_FORWARDED_USER=true`, as in the
+templates; with it off, everyone chats as one shared `readonly` identity. See
+[Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}).
 
 Questions to start with, all from the repository's own question banks:
 
@@ -202,15 +195,16 @@ What happens behind each answer is described in
 
 Open `http://127.0.0.1:3001` and sign in with `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
 
-- **Health** shows every dependency.
-- **Data Sources** (when `DATASOURCE_TOGGLES_ENABLED=true`, as in the bldg1 template) lists
-  synthetic sources. **Regenerate** writes synthetic readings into a source's table and the
+- **Get started** shows what the building has and what is missing, measured on the running system.
+- **Files** lists every file the building is made of, with a template for each kind.
+- **Demonstration** (when `DATASOURCE_TOGGLES_ENABLED=true`, as in the bldg1 template) lists the
+  sources with invented readings. **Regenerate** writes readings into a source's table, and the
   switch turns its questions on.
-- **Ask (test)** runs a question and shows the routed intent, with provenance chips when the
-  data-source feature is on.
+- **Ask (test)** asks a question and shows how it was answered.
+- **Health** shows every service.
 
-The `data-publisher` service also appends generated readings every 30 seconds to bldg1's
-tables, so questions about "now" have recent rows during development. See
+The `data-publisher` service also adds generated readings to bldg1's tables every 30 seconds, so
+that questions about "now" have recent rows. Every page is described in
 [Admin console]({{ '/docs/admin-console/' | relative_url }}).
 
 ## 7. Use the API directly
@@ -241,7 +235,7 @@ All routes are listed in the [API reference]({{ '/docs/api-reference/' | relativ
 | Interface | Address | Notes |
 |---|---|---|
 | Chat (Open WebUI) | `http://127.0.0.1:3000` | Multi-turn conversation |
-| Admin console | `http://127.0.0.1:3001` | Configuration, data sources, ontology, users |
+| Admin console | `http://127.0.0.1:3001` | The building's files, model, records, readings, users and settings |
 | API and OpenAPI page | `http://127.0.0.1:8000/docs` | |
 | GraphDB workbench | `http://127.0.0.1:7200` | SPARQL against the building graph |
 | Qdrant dashboard | `http://127.0.0.1:6333/dashboard` | Vector collections |
@@ -255,29 +249,29 @@ can reach.
 
 ## After a change
 
-- Edited `.env`: `docker compose up -d orchestrator` (recreate; `restart` keeps the old
-  environment).
-- Changed data or Turtle and want to re-test: flush the four Redis caches listed on
-  [Configuration]({{ '/docs/configuration/' | relative_url }}#caches), or a stored answer from
-  before the change comes back.
+- Changed something in the console: it is in use at once, or the console says that it needs a
+  restart and offers the button. Settings saved there are applied by that restart.
+- Edited `.env` by hand: `docker compose up -d orchestrator`. This makes the container again;
+  `docker compose restart` keeps the old settings.
+- Edited a file in `input/` by hand: `docker compose restart orchestrator`. To test the change,
+  flush the caches listed on
+  [Configuration]({{ '/docs/configuration/' | relative_url }}#caches) as well, or a stored answer
+  from before it comes back.
 - Stamp the build so `/health` shows which commit is running:
   `GIT_SHA=$(git rev-parse --short HEAD) BUILD_TIME=$(date -u +%FT%TZ) docker compose build orchestrator`.
 
 ## Switch to another building
 
-Stop the stack first (renaming folders while containers run breaks the mounts), then park the
-active building under its own id and activate another:
-
 ```bash
 docker compose down
-mv input bldg1 && mv .env .env1 && mv docker-compose.yml docker-compose.bldg1.yml
-mv bldg2 input && mv docker-compose.bldg2.yml docker-compose.yml && cp .env2.example .env
-# fill in .env, then
+python scripts/use_building.py bldg2     # puts bldg1 back in its own folder and takes out bldg2
 docker compose up -d
 ```
 
-`BUILDING_ID` in `.env`, `building_id` in `input/building.yaml` and `input/env.building` must
-agree. Each building keeps its own state in `volumes/<BUILDING_ID>/`. `bldg2` also reads from
+The script stops before it renames anything when a building is still running, when a name is
+taken, or when the files disagree about which building they are. With `--dry-run` it only says
+what it would do; with `--none` it puts the active building back and uses none. Each building
+keeps its own state in `volumes/<BUILDING_ID>/`. `bldg2` also reads from
 TimescaleDB and Cassandra, which run from an optional overlay:
 `docker compose -f docker-compose.yml -f docker-compose.timeseries-backends.yml up -d`, seeded
 with `python scripts/seed_timeseries_backends.py`. See
@@ -285,6 +279,7 @@ with `python scripts/seed_timeseries_backends.py`. See
 
 ## Next
 
-- [Use your own building]({{ '/docs/your-own-building/' | relative_url }})
-- [Onboard a building]({{ '/docs/onboarding-building/' | relative_url }}) from the admin console
+- [Set up a new building]({{ '/docs/new-building/' | relative_url }}): your own, in the browser
+- [Use OntoSage]({{ '/docs/using-ontosage/' | relative_url }}): how to ask, and how to read an answer
+- [Admin console]({{ '/docs/admin-console/' | relative_url }}): every page of it
 - [Stakeholder guide]({{ '/docs/stakeholder-guide/' | relative_url }}): what people can ask

@@ -13,6 +13,9 @@ with examples taken from the repository's own question banks
 (`orchestrator/intents/intent_definitions.yaml`, `README.md`, `docs/USER_GUIDE.md` and
 `docs/DEMO_QUESTION_BANK.md`), and what the building needs for each to be answerable.
 
+New to OntoSage? [Use OntoSage]({{ '/docs/using-ontosage/' | relative_url }}) shows how to ask, how to go on
+from an answer and how to check one.
+
 Two rules apply throughout:
 
 - **An answer is only as good as the building's data.** A reading needs the sensor in the graph

@@ -333,6 +333,8 @@ body.os-docs, .book, .book-summary, .book-header, .markdown-section {
 .markdown-section .copy-code-button:hover { background: rgba(148, 163, 184, .28) !important; color: #fff !important; }
 
 /* syntax colours on the dark code background (rouge token classes) */
+/* the highlighter's own sheet puts a pale box behind quoted text */
+.markdown-section .highlight pre span { background: transparent; }
 .markdown-section .highlight .c, .markdown-section .highlight .c1, .markdown-section .highlight .cm,
 .markdown-section .highlight .cs, .markdown-section .highlight .cp, .markdown-section .highlight .ch,
 .markdown-section .highlight .cd { color: #7d8aa5; font-style: italic; }

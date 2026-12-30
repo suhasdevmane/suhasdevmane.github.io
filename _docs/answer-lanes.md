@@ -13,6 +13,10 @@ computes, what its answer looks like, and where it stops. It is for developers e
 for anyone who wants to know which questions OntoSage answers well. How a question reaches a lane is
 covered in [How OntoSage Answers a Question]({{ '/docs/how-it-answers/' | relative_url }}).
 
+With lookups turned on, as they are for a building made with `scripts/new_building.py`, the model first
+tries to answer by [looking things up]({{ '/docs/lookups/' | relative_url }}), and the lane answers when that
+does not give an answer that passes its checks.
+
 The lanes are declared in `orchestrator/intents/intent_definitions.yaml`. Each entry names a
 `pipeline_group` (`data`, `standalone` or `meta`) and usually a `node_method` on
 `WorkflowOrchestrator` (`orchestrator/workflow/_orchestrator.py`). Example questions on this page are

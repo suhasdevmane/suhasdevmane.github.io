@@ -76,21 +76,26 @@ flowchart TD
 > `STRICT_SECRETS=true` refuses to start. Sessions are random tokens held in Redis, so nothing
 > signs with this key today, but set a real value anyway.
 
-**Applying a change.** `.env` is read when the container is created. After editing it, recreate
-the orchestrator:
+**Applying a change.** The admin console's **Settings (.env)** page edits this file, with passwords hidden.
+After a save it offers **Restart service**, which applies the settings of the orchestrator. For the few
+that other containers read too, it names them and gives the command below.
+
+If you edit the file by hand, recreate the orchestrator, because `.env` is read when the container is
+created:
 
 ```bash
 docker compose up -d orchestrator     # recreate: re-reads .env
 ```
 
-`docker compose restart` keeps the old environment and is not enough. Orchestrator source code is
+After an edit by hand, `docker compose restart` keeps the old values and is not enough. Orchestrator source code is
 bind-mounted, so a code change needs only a restart; a dependency change or a different local
 embedding model needs an image rebuild (`docker compose build orchestrator`).
 
 ```mermaid
 %% caption: What a change needs before it takes effect.
 flowchart LR
-    C(["You changed ..."]):::user --> E[".env"] --> R1["docker compose up -d orchestrator<br/>recreate"]:::answer
+    C(["You changed ..."]):::user --> S["a setting,<br/>in the console"] --> R0["Restart service,<br/>in the console"]:::answer
+    C --> E[".env, by hand"] --> R1["docker compose up -d orchestrator<br/>recreate"]:::answer
     C --> K["orchestrator source<br/>(bind-mounted)"] --> R2["docker compose restart orchestrator"]
     C --> D["a dependency or the<br/>local embedding model"] --> R3["docker compose build orchestrator,<br/>then up -d"]:::check
 
@@ -98,9 +103,6 @@ flowchart LR
     classDef check fill:#fffbeb,stroke:#d97706
     classDef answer fill:#e0f2fe,stroke:#0284c7
 ```
-
-The admin console's **Settings (.env)** tab edits the same file with secrets masked, and shows
-the recreate command after a save. See [Admin console]({{ '/docs/admin-console/' | relative_url }}).
 
 ## Minimum settings before first boot
 
@@ -137,10 +139,11 @@ Switches that turn a behaviour on or off. The defaults below are the **code defa
 per-building templates (`.env1.example` and so on), the compose file and a deployment's own
 `.env` may set them differently, and a running deployment often does (a bldg1 deployment, for
 example, may run `ARBITER_V2_ROUTING=live` and `DATASOURCE_TOGGLES_ENABLED=true`). Check your
-`.env`, or the console's Settings tab, for the values actually in force.
+`.env`, or the console's Settings page, for the values actually in force.
 
 | Flag | Default | Effect |
 |---|---|---|
+| `AGENT_FIRST_ENABLED` and the other `AGENT_*` settings | `false` | The model looks things up in the building's data before a lane is asked. On for a building whose `.env` was made by `scripts/new_building.py` or `scripts/use_building.py`. All of them are listed in [Looking Things Up]({{ '/docs/lookups/' | relative_url }}#turn-it-on-for-a-building). |
 | `COREFERENCE_REWRITE_ENABLED` | `true` | Rewrites a follow-up ("and humidity there?") into a standalone question before classification. |
 | `MULTI_INTENT_ENABLED` | `true` | Splits a compound question into parts and answers each. Needs at least `MULTI_INTENT_MIN_LENGTH` characters (50). |
 | `REFERENT_VALIDATION_ENABLED` | `true` | Checks that a named room, zone, floor or sensor exists in the graph before a data lane answers. Turning it off permits answers about places that do not exist. |
@@ -245,7 +248,7 @@ through `llm_manager` and these settings.
 Once the local model is loaded, the vector width is taken from the model itself, not only from
 `EMBEDDING_DIMENSION_LOCAL`. Changing the embedding model or provider invalidates the existing
 vector collections, because vectors of different widths cannot be compared. Rebuild the indexes
-afterwards (`POST /api/v1/admin/reindex`, or the console's Ontology tab).
+afterwards (`POST /api/v1/admin/reindex`, or the console's Ontology page).
 
 ### Active building
 
@@ -431,12 +434,12 @@ parked in its own folder (`bldg1/`, `bldg2/`, `bldg3/`); activating one renames 
 The Turtle validator runs at startup. A `building.yaml` whose namespace disagrees with a Turtle
 file's `@prefix bldg:`, or whose `building_id` differs from `BUILDING_ID`, stops the boot. Check
 new Turtle offline before a restart; see [Write TTL for your building]({{ '/docs/write-ttl/' | relative_url }})
-and [Onboard a building]({{ '/docs/onboarding-building/' | relative_url }}).
+and [How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}).
 
-Live feeds and notification channels appear on the console's **Integrations** tab, where a
+Live feeds and notification channels appear on the console's **Integrations** page, where a
 channel can be test-sent:
 
-![Admin console Integrations tab]({{ '/admin-portal-screenshots/06-integrations.png' | relative_url }})
+![Admin console Integrations page]({{ '/assets/images/screenshots/console-integrations.png' | relative_url }})
 *Weather feeds polling Open-Meteo into a registered database, and a `log` notification channel
 with Test-send.*
 

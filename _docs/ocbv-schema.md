@@ -65,10 +65,10 @@ properties have an `rdfs:comment`, and the core terms also carry `skos:definitio
 
 ## The schema drives capability authoring
 
-The console's **Ontology** tab lists the named graphs the schema and the building's files are
+The console's **Ontology** page lists the named graphs the schema and the building's files are
 loaded into, beside TTL upload and a SPARQL browser:
 
-![Named graphs in the console's Ontology tab]({{ '/assets/images/screenshots/admin-ontology-graphs.png' | relative_url }})
+![Named graphs in the console's Ontology page]({{ '/assets/images/screenshots/admin-ontology-graphs.png' | relative_url }})
 *The named graphs in the active building's repository, one per loaded TTL file.*
 
 Capabilities (amenities and knowledge topics) are added in one of two ways:
@@ -91,7 +91,7 @@ Capabilities (amenities and knowledge topics) are added in one of two ways:
   /api/v1/admin/capabilities/<local name>` removes one. See
   [API Reference]({{ '/docs/api-reference/' | relative_url }}).
 
-The console's Add capability dialog (Ontology tab) is a third route: it calls the same API and
+The console's form for amenities and written answers (Ontology page) is a third route: it calls the same API and
 draws the form from the schema rules below.
 
 ```mermaid
@@ -99,7 +99,7 @@ draws the form from the schema rules below.
 flowchart TB
     E(["Edit &lt;id&gt;_capabilities.ttl"]):::user --> RS["Restart"] --> G
     A(["POST /api/v1/admin/capabilities"]):::user --> CA["capability_admin.py<br/>build Turtle, validate"]:::check
-    D(["Console: Add capability dialog"]):::user --> A
+    D(["Console: + Add one, on the Ontology page"]):::user --> A
     SC[("Schema in GraphDB<br/>Amenity / KnowledgeTopic subclasses,<br/>rdfs:domain of each field")]:::store -. "types and form fields" .-> CA
     CA --> F["append to<br/>&lt;id&gt;_capabilities.ttl"]
     F --> G[("Named graph re-synced,<br/>no restart")]:::store
@@ -214,7 +214,7 @@ and who owns it.
   building graph connects spaces, sensors, readings, capabilities and records.
 - [How OntoSage Extends Brick]({{ '/docs/ontology-extensions/' | relative_url }}): namespaces,
   alignment, per-building files and adding your own terms.
-- [Admin console]({{ '/docs/admin-console/' | relative_url }}): the Ontology tab, named graphs
+- [Admin console]({{ '/docs/admin-console/' | relative_url }}): the Ontology page, named graphs
   and the SPARQL browser.
-- [Onboard a building]({{ '/docs/onboarding-building/' | relative_url }}): where OCBV instances
+- [How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}): where OCBV instances
   fit in the bigger picture.

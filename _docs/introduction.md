@@ -87,14 +87,15 @@ flowchart TB
 | Property | What it means in practice |
 |---|---|
 | **No building literals in the code** | Namespaces, floor lists, sensor counts and areas are read from the active building at run time. The same code runs for `bldg1`, `bldg2`, `bldg3` or a new building. |
-| **Onboarding from the browser** | Building identity, Turtle upload, database connections and sensor registration, documents, floor plans and amenities can all be added in the [admin console]({{ '/docs/admin-console/' | relative_url }}). Dropping files into `input/` is equivalent. |
+| **A building is set up in the browser** | Rooms, equipment and sensors from lists or Turtle files, readings from exports or a database, registers, documents, floor plans, opening hours, access rules and accounts are all added in the [admin console]({{ '/docs/admin-console/' | relative_url }}). [Set up a new building]({{ '/docs/new-building/' | relative_url }}) goes through it step by step. Putting files into `input/` does the same. |
 | **Grounded figures** | Lanes compute figures from the graph, a database or a floor plan, and an answer with an evidence record carries a "How I know this" panel naming its sources. A claim-binding check compares each stated figure with that evidence; by default it records mismatches, and it can be set to remove them (`CLAIM_BINDING_MODE=enforce`). When the data is missing the answer says so. |
-| **Routed, not improvised** | Each question is classified into one of about forty intents and sent to a lane built for it: readings, comparisons, trends and forecasts, ranking spaces, registers, floor plans, documents, report intake and others. See [Answer lanes]({{ '/docs/answer-lanes/' | relative_url }}). |
+| **Looked up, not improvised** | The model answers through a fixed set of lookups over the building's model, records, readings and documents, and an answer with a figure that no lookup returned is not sent. See [Looking things up]({{ '/docs/lookups/' | relative_url }}). |
+| **A lane for every question** | Each question is also classified into one of about forty intents with a lane built for it: comparisons, forecasts, ranking spaces, floor plans, report intake and others. The lane answers when the lookups do not, and always when lookups are off. See [Answer lanes]({{ '/docs/answer-lanes/' | relative_url }}). |
 | **Lay terms to Brick classes** | "Stuffy", "too warm" or "noisy" resolve to the right quantity. Experts can still use Brick class names and the SPARQL browser. |
 | **Several databases per building** | Each sensor's `ref:storedAt` picks the connection that holds its readings, so one building can mix stores. The bundled `bldg3` uses MySQL and PostgreSQL; `bldg2` adds TimescaleDB and Cassandra. |
 | **Local or hosted models** | The language model can be local Ollama (`gpt-oss:20b` by default), OpenAI, Ollama Cloud or an OpenAI-compatible gateway; embeddings are chosen separately. |
 | **Role-based access** | Six roles and 22 permissions gate every data and admin endpoint. Personas change how an answer is framed, never what a person may see. See [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}). |
-| **One command to start** | `docker compose up -d` brings up the stack once a building is activated and `.env` is filled in. MySQL runs on the host. See [Quick start]({{ '/docs/quickstart/' | relative_url }}). |
+| **One command to start** | `docker compose up -d` brings up the stack once a building is activated. A new building keeps its readings in a database that comes with it; the bundled buildings expect a MySQL server on the host. See [Quick start]({{ '/docs/quickstart/' | relative_url }}). |
 
 ## Design principles
 
@@ -135,7 +136,9 @@ flowchart TB
 
 ## Where to go next
 
-- [Quick start]({{ '/docs/quickstart/' | relative_url }}): start the stack and ask a first question.
+- [Quick start]({{ '/docs/quickstart/' | relative_url }}): start a building that is ready and ask a first question.
+- [Set up a new building]({{ '/docs/new-building/' | relative_url }}): your own building, in the browser.
+- [Use OntoSage]({{ '/docs/using-ontosage/' | relative_url }}): how to ask, and how to read an answer.
 - [How OntoSage answers]({{ '/docs/how-it-answers/' | relative_url }}): what happens to a question.
 - [Answer lanes]({{ '/docs/answer-lanes/' | relative_url }}): the kinds of question and how each is answered.
 - [Checks and honest answers]({{ '/docs/checks-and-honesty/' | relative_url }}): why an answer can be trusted, or declines.

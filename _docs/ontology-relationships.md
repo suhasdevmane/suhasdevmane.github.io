@@ -342,7 +342,7 @@ A sensor with the triples and no rows is a declared sensor with no data; rows wi
 cannot be found at all, because every data lane starts from SPARQL. The onboarding status
 check (`orchestrator/services/onboarding_status.py`) measures exactly this: it compares the
 sensors the graph declares against the UUIDs that actually have rows. The steps for loading a
-building are in [Onboard a Building]({{ '/docs/onboarding-building/' | relative_url }}).
+building are in [How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}).
 
 ## Capabilities: amenities and knowledge topics
 

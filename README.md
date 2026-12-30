@@ -26,7 +26,7 @@ and the page needs fixing.
 | `explorer/` | The generated ontology explorer (see below) |
 | `_layouts/`, `_includes/`, `assets/gitbook/`, `assets/css/` | Theme layouts, includes and styles kept in this repository |
 | `assets/images/screenshots/` | Screenshots of the chat interface and the admin console |
-| `admin-portal-screenshots/` | Earlier admin console screenshots used by the admin console page |
+| `admin-portal-screenshots/` | Earlier admin console screenshots, no longer used by a page |
 | `_posts/`, `_pages/`, `_others/` | Theme example posts and short about pages, not part of the documentation |
 | `.github/` | The hourly sync workflow used by the `OntoSage-docs/OntoSage-docs.github.io` mirror to copy this repository (see `.github/SYNC-README.md`) |
 

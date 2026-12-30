@@ -148,7 +148,7 @@ Open WebUI talks to OntoSage through these, with the pipeline key as its `OPENAI
 
 | Method | Path | Check | Purpose |
 |---|---|---|---|
-| `GET` | `/v1/models` | none | Lists one model, `ontobot-pipeline`. |
+| `GET` | `/v1/models` | none | Lists one model: the id `ontobot-pipeline`, shown as *OntoSage*. |
 | `POST` | `/v1/chat/completions` | pipeline key | OpenAI chat-completions request. `stream: true` returns SSE chunks. |
 
 `PIPELINE_API_KEY` may hold several comma-separated keys. The shipped default key is never
@@ -240,17 +240,18 @@ recognised in chat and stored by the report-intake lane.
 
 ## Admin: ontology, capabilities and policies
 
-All require `system:admin`. The admin console's Ontology tab is built on the first group.
+All require `system:admin`. The admin console's Ontology page is built on the first group.
 
 | Method | Path | Purpose |
 |---|---|---|
 | `GET` | `/api/v1/admin/ontology/graphs` | Named graphs with triple counts. |
 | `POST` | `/api/v1/admin/ontology/validate` | Parse Turtle text without writing; returns triple count and prefixes. |
 | `POST` | `/api/v1/admin/ontology/upload` | Upload Turtle into a named graph (appends by default). A `urn:ontosage:ttl:<file>` graph is also written to `input/<file>`. |
-| `DELETE` | `/api/v1/admin/ontology/graphs/{graph_id}` | Drop a named graph; a file graph's source file moves to `input/.trash/`. |
+| `DELETE` | `/api/v1/admin/ontology/graphs/{graph_id}` | Drop a named graph; a file graph's source file moves to `input/.trash/`. A vocabulary that comes with OntoSage is refused (409). |
 | `POST` | `/api/v1/admin/ontology/sparql` | Read-only `SELECT` or `ASK`. Body `{"query", "limit"}` (limit 1 to 500, default 100). |
 | `GET` | `/api/v1/admin/capabilities` | Amenities, plus the schema-derived type list and form fields for the add form. |
-| `POST` | `/api/v1/admin/capabilities` | Create an amenity from form fields; saved to `input/<id>_capabilities.ttl`. |
+| `GET` | `/api/v1/admin/capabilities/{local_name}` | One entry, with the values of its form fields. |
+| `POST` | `/api/v1/admin/capabilities` | Create an amenity or a written answer from form fields; saved to `input/<id>_capabilities.ttl`. With `replace` it takes the place of the entry with that `id`; without it, an `id` in use is refused. |
 | `DELETE` | `/api/v1/admin/capabilities/{local_name}` | Delete an amenity. |
 | `GET` | `/api/v1/admin/policies` | Access policies the policy decision point would enforce, plus the form schema. |
 | `POST` | `/api/v1/admin/policies` | Create or replace a policy; reloads the policies and flushes the answer cache. |
@@ -271,10 +272,10 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/admin/ontology/sparql \
 | `GET` | `/api/v1/admin/reindex/{job_id}` | `system:admin` | One job's status. |
 | `GET` | `/api/v1/admin/reindex/similarity-status` | `system:admin` | State of the similarity-index rebuild. |
 | `GET` | `/api/v1/admin/index-status` | `system:health` | What is currently indexed, per subsystem. Also served at `/api/v1/admin/capability-indexer/status`. |
-| `POST` | `/api/v1/admin/documents/upload` | `config:write` | Upload a `.md`, `.txt` or `.pdf` to `input/documents/` and re-index (multipart, field `file`). Only `.md` and `.txt` are indexed; a PDF is stored but not searchable. |
+| `POST` | `/api/v1/admin/documents/upload` | `config:write` | Upload a `.md`, `.txt` or `.pdf` to `input/documents/` and re-index (multipart, field `file`). A PDF is indexed through its text layer; a scanned one has none and is listed as not indexed. |
 | `GET` | `/api/v1/admin/documents` | `config:read` | Documents of the active building. |
 | `DELETE` | `/api/v1/admin/documents/{name}` | `config:write` | Remove a document and re-index. |
-| `POST` | `/api/v1/admin/floor-plans/upload` | `config:write` | Upload a PDF or DWG for a floor (multipart: `file`, `floor`, optional `label`). |
+| `POST` | `/api/v1/admin/floor-plans/upload` | `config:write` | Upload a PDF, DWG or DXF for a floor (multipart: `file`, `floor`, optional `label`). |
 | `GET` | `/api/v1/admin/floor-plans/files` | `config:read` | Floor-plan files of the active building. |
 
 ```bash
@@ -310,8 +311,45 @@ All require `system:admin`.
 | `GET` | `/api/v1/admin/provenance` | Real against simulated sensor coverage, computed from the active building. |
 | `GET` | `/api/v1/admin/observability/matrix` | What the building can measure, by place and quantity. |
 | `GET` | `/api/v1/admin/observability/calibration` | Calibration state per point. |
-| `GET` | `/api/v1/admin/onboarding/status` | Readiness of each onboarding step, read from the live system. |
+| `GET` | `/api/v1/admin/onboarding/status` | Readiness of each onboarding step, read from the live system; `part=` asks for one part of it. |
+| `GET` | `/api/v1/admin/onboarding/read-back` | What was understood of the model, and what to put right in it. |
 | `GET` | `/api/v1/admin/onboarding/vocab` | Brick sensor classes and locations for the guided sensor form. |
+
+## Admin: files, model, records and readings
+
+The calls behind the console's pages for one building. All need `system:admin`, and all paths begin with
+`/api/v1/admin`. A file, a list or a register that cannot be used is refused with the reasons in `wrong`,
+and nothing is changed.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/files` | Every file of the building, what it is, earlier versions, and what can be added. |
+| `GET`, `PUT` | `/files/text` | Read or save one text file. Saving checks it first. |
+| `GET` | `/files/start` | A first version of a file that can be added. |
+| `POST` | `/files/check` | Check a text without saving it. |
+| `POST` | `/files/upload` | One or more files, or a `.zip` of them. |
+| `GET` | `/files/download`, `/files/zip` | One file, or the whole folder. |
+| `POST` | `/files/restore` | Put an earlier version, or a removed file, back. |
+| `DELETE` | `/files` | Take a file away; it is kept. |
+| `GET` | `/drawings` | What the floor plans say: rooms, how many are in the model, areas. |
+| `POST` | `/drawings/read` | Read the drawings again. |
+| `GET`, `POST` | `/model-lists` | The model made from lists; check or save new lists. |
+| `GET` | `/model-lists/form` | The Excel form, with the rows sent before. |
+| `GET` | `/registers`, `/registers/{kind}` | The kinds of register, and the rows of one. |
+| `GET` | `/registers/{kind}/form` | A register as Excel or CSV. |
+| `POST` | `/registers/{kind}`, `/registers/{kind}/row` | Send a register, or one row of it. |
+| `GET` | `/readings/sensors` | The sensors that readings can belong to. |
+| `POST` | `/readings` | Read exports. Nothing is loaded. |
+| `GET`, `POST` | `/readings/{job}` | How far it is; load what was read. |
+| `GET`, `POST` | `/readings/{job}/names` | Names that no sensor has: get the list, send it completed. |
+| `GET`, `PUT` | `/opening` | The week and the closures; change the week. |
+| `GET` | `/opening/understood` | How a text of opening hours is understood. |
+| `POST`, `DELETE` | `/opening/closures` | Add, change or remove a closure. |
+| `GET` | `/unanswered` | Questions without an answer, why, and what helps. Never who asked. |
+| `GET` | `/reports` | Reports from the chat, and alerts of the building's rules. |
+| `PATCH` | `/reports/{id}` | Change the status of a report. |
+| `GET`, `POST` | `/policies` | The access rules of the building; add or change one. |
+| `DELETE` | `/policies/{name}` | Remove an access rule. |
 
 ## Admin: data sources
 
@@ -332,7 +370,7 @@ These do something only when `DATASOURCE_TOGGLES_ENABLED=true`.
 | Method | Path | Check | Purpose |
 |---|---|---|---|
 | `GET` | `/api/v1/admin/env` | `system:admin` | `.env` as editable rows, secrets masked. |
-| `PUT` | `/api/v1/admin/env` | `system:admin` | Write changed keys; a masked value is left unchanged. Recreate the orchestrator to apply. |
+| `PUT` | `/api/v1/admin/env` | `system:admin` | Write changed keys; a masked value is left unchanged. The reply names the keys that a restart applies and the ones that need new containers. |
 | `GET` | `/api/v1/admin/building/config` | `system:admin` | Building id, name, namespace and prefix from `building.yaml`. |
 | `PUT` | `/api/v1/admin/building/config` | `system:admin` | Validate and save namespace, prefix and name. Applies after a restart. |
 | `GET` | `/api/v1/admin/ai-config` | `system:admin` | Provider, model and embedding settings (key presence only, never values). |
@@ -340,7 +378,7 @@ These do something only when `DATASOURCE_TOGGLES_ENABLED=true`.
 | `GET` | `/api/v1/admin/integrations` | `system:admin` | Live feeds (`feeds.yaml`) and notification channels (`channels.yaml`). |
 | `POST` | `/api/v1/admin/channels/{channel_id}/test` | `system:admin` | Send one test notification. |
 | `GET` | `/api/v1/admin/services` | `system:admin` | Attached tools (GraphDB, Qdrant, Adminer, ...) with live status. |
-| `POST` | `/api/v1/admin/restart` | `system:admin` | Restart the orchestrator process. Does not re-read `.env`. |
+| `POST` | `/api/v1/admin/restart` | `system:admin` | Restart the orchestrator process. Settings saved in the console are read again. |
 | `GET` | `/api/v1/admin/audit` | `system:admin` | Recent mutating admin actions. |
 | `GET` | `/api/v1/admin/config/backup` | `system:admin` | Bundle of console-managed config (no `.env` secrets). |
 | `POST` | `/api/v1/admin/config/restore` | `system:admin` | Validate and write a bundle back. |

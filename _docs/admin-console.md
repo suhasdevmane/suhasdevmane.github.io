@@ -1,24 +1,298 @@
 ---
 title: Admin Console
-description: "Onboard and run a building from the browser, tab by tab."
+description: "Every page of the console: set up a building, add its files and readings, and look after it, in the browser."
 layout: post
 category: docs
 permalink: /docs/admin-console/
 date: 2026-07-19
 ---
 
-The admin console is served by the `config-panel` service at **`http://127.0.0.1:3001`**. It is
-a static page (HTML and plain JavaScript, source in `config-panel/html/`) behind nginx, which
-forwards `/api`, `/auth`, `/health` and `/chat` to the orchestrator on the same origin. There is
-no build step.
+The admin console is at **`http://127.0.0.1:3001`**. Everything about the active building is set up and
+looked after here: its model, its readings, its records and documents, its drawings, opening hours,
+access rules and accounts. This page describes each page of the console. To set up a building from the
+beginning, follow [Set up a new building]({{ '/docs/new-building/' | relative_url }}).
+
+![The Overview page]({{ '/assets/images/screenshots/console-overview.png' | relative_url }})
+*The Overview page. The menu on the left has the groups Building, Data, People and System.*
 
 ```mermaid
-%% caption: The console is a static page. nginx serves it and forwards API calls to the orchestrator on the same origin, where every call meets the same permission check as any other client.
+%% caption: The pages of the console, by what you come to do.
+mindmap
+  root((Admin console))
+    Begin
+      Overview
+      Get started
+    Building
+      Files
+      Model from lists
+      Records
+      Readings
+      Opening hours
+      Access rules
+      Ontology
+    Data
+      Databases
+      Integrations
+      Demonstration
+    People
+      Ask
+      Questions and reports
+      Users and Access
+    System
+      AI and Models
+      Settings
+      Services and Health
+      Audit
+      Guide
+```
+
+## Signing in
+
+Press **Sign in** at the bottom of the menu. The first account is made at the first start, from
+`ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env`. Almost every page needs an account with the role
+*admin*. **Dark** at the top right changes the colours, and **Help** opens the page **Guide**.
+
+## What happens to a file you send
+
+```mermaid
+%% caption: Every file goes the same way. One that cannot be used changes nothing, and the version before is always kept.
+flowchart TB
+    F(["A file"]):::user --> K["Put in its place<br/>by its name"]
+    K --> C{"Checked:<br/>can it be used?"}:::check
+    C -- no --> X["Refused, with the<br/>reason and the line"]:::stop
+    C -- yes --> V[("The version before<br/>is kept")]:::store
+    V --> S["Saved in the<br/>building's folder"]
+    S --> U(["Used at once, or after<br/>a restart that the<br/>console offers"]):::answer
+
+    classDef user fill:#f1f5f9,stroke:#475569
+    classDef check fill:#fffbeb,stroke:#d97706
+    classDef stop fill:#fef2f2,stroke:#dc2626
+    classDef store fill:#ecfdf5,stroke:#059669
+    classDef answer fill:#e0f2fe,stroke:#0284c7
+```
+
+Models, records, documents, drawings, opening hours and access rules count at once. The name of the
+building, `building.yaml` and the settings count after a restart. The console then shows a yellow bar
+with **Restart service**; the system is back after a minute or two. A few settings are read by other
+parts of OntoSage and need `docker compose up -d` on the computer it runs on. The bar names those
+settings and gives the command to copy.
+
+## Overview
+
+The state at a glance: services that are healthy, the active building, the language model, the number of
+accounts, reports that are open, and how many steps of the setup are done.
+
+## Get started
+
+The steps of setting up a building, each with what is there and what is missing. It is measured on the
+running system: the model step is done when there are rooms in it, the readings step when sensors have
+readings. Below the steps:
+
+- **Name and identity**: the name, and the namespace the model is written in. The namespace has to be the
+  one after `@prefix bldg:` in your Brick files.
+- **What it can answer now**: the kinds of question that work, each with an example, and for the others what
+  is still needed.
+- **What to put right in the model**: rooms without a floor, sensors without a unit and the like, the most
+  important first.
+- **Start another building**: the commands for a new building, and **Download this building's folder**.
+
+![Get started]({{ '/assets/images/screenshots/setup-done.png' | relative_url }})
+*Get started for a building with every step done.*
+
+## Building
+
+### Files
+
+All files of the building, grouped by what they are for. Drop one or more files, or a `.zip` of them, on
+the page. Each goes to its place by its name. **Edit** opens a text file; it is checked while you look,
+and saved only when it can be used. In the same window you can choose an earlier version and put it back. **Remove** takes a file away; it stays under **Taken away** and can be put back.
+
+Under **Can be added** are the files a building may have and this one has not, such as `recipes.yaml` for
+its own limits or `rules.yaml` for alerts. **Write it here** opens a starter with an example. What each
+file may contain is described in
+[Files of a building]({{ '/docs/building-files/' | relative_url }}).
+
+**What the drawings say**, at the foot, lists for each floor how many rooms were found, how many of
+them are in the model, and their area.
+
+![Files]({{ '/assets/images/screenshots/console-files.png' | relative_url }})
+*The files of a building, and what can be added.*
+
+### Model from lists
+
+For a building without a Brick file. Download the Excel form, fill in a row for each room, piece of
+equipment and sensor, and send it back. **Check** names every row that cannot be used and why. The page
+shows the columns and the kinds of room, equipment and sensor it knows. The model it makes is an
+ordinary Brick file, `<building>_model.ttl`, that you can download.
+
+### Records
+
+One card for each register: work orders, checks that are due, contracts, bookings, cleaning, events,
+warranties and others. A register is filled in as a spreadsheet, or a row at a time on the page. **This
+is the whole register** replaces what is there; **add to what is there** adds rows and changes the ones
+with the same first column. All columns are listed in [Registers]({{ '/docs/registers/' | relative_url }}).
+
+### Readings
+
+Loads exports of sensor readings, in CSV or Excel, up to 400 MB at a time. They are read first and shown: how many sensors and readings, from when to when, which names no sensor has, and which
+cells hold no reading. Nothing is loaded until you press **Load the readings**. Times are changed to UTC
+from the timezone you choose, and units to the unit of the sensor in the model. For readings that keep
+coming, connect their database on **Databases**.
+
+![Exports that were read and not loaded yet]({{ '/assets/images/screenshots/setup-readings-check.png' | relative_url }})
+*Exports are read first. Names that no sensor has can be given one here.*
+
+### Opening hours
+
+The week in ordinary writing, shown back as it was understood, and closures of the building, a floor or a
+room.
+
+### Access rules
+
+What each role may see. A rule sets how many sensors or rooms a figure has to cover, how fine a reading may
+be, and how many questions may be asked in a time. The line at the top says whether the rules are applied,
+and the button beside it changes that. A role without a rule follows the rule for **Everyone**. When the
+rules are applied and there is no rule for **Everyone**, a role without a rule gets no readings; the page names
+such roles.
+
+What people notice of a rule:
+
+- When a rule sets how fine a reading may be, a question about this moment gets the average of the last such
+  period, and the answer says so. A total or an average over a day is the same for everyone.
+- The number of sensors or rooms applies to figures that show whether people are there. A count from one
+  sensor, or from one room, is then refused, and the answer gives the rule as the reason. This also holds for a
+  building with a single counter at its entrance.
+
+![Access rules]({{ '/assets/images/screenshots/console-access.png' | relative_url }})
+*Two rules: occupants get averages over three sensors or more; everyone else has no limits.*
+
+### Ontology
+
+For those who work with the model itself.
+
+- **Search by meaning** finds sensors by meaning. It is rebuilt by itself after a change.
+- **Amenities and written answers**: what the building offers, such as a prayer room, showers or a lift, and
+  answers you write yourself, with the words people use to ask for them. **+ Add one** opens the form, and
+  **Change** opens an entry again. They are saved in `<building>_capabilities.ttl`, and the fields come from
+  the [OCBV schema]({{ '/docs/ocbv-schema/' | relative_url }}). The file is written as a whole, so comments you
+  put in it by hand are not kept.
+- **Loaded model files**: what is loaded of this building, file by file. **Take out** removes one and moves
+  its file away; **Files** can put it back. Registers are changed on **Records**. Brick and the other
+  vocabularies that come with OntoSage are listed below them and cannot be taken out.
+- **Add Turtle by hand**: paste Turtle, check it, and load it.
+- **SPARQL browser**: read-only questions to the graph.
+
+![The dialog that adds an amenity or a written answer]({{ '/assets/images/screenshots/setup-written-answer.png' | relative_url }})
+*An answer written by the building manager. It can be asked about as soon as it is saved.*
+
+![SPARQL browser]({{ '/assets/images/screenshots/admin-sparql.png' | relative_url }})
+*A query and its results.*
+
+Writing Turtle by hand is covered in [Write TTL]({{ '/docs/write-ttl/' | relative_url }}) and
+[Edit TTL in a running system]({{ '/docs/edit-ttl/' | relative_url }}).
+
+## Data
+
+### Databases
+
+A card for each database that holds readings. A new building has one, `readings`, which is part of OntoSage;
+the page **Readings** loads into it.
+
+- **Test** connects and times a small query. **Data** shows how many rows there are and the newest ones.
+- **Register sensors** says which sensors are in this database, with a form, a CSV or Turtle.
+- **Verify** compares the sensors in the model with the ones that have readings.
+- **+ Add connection** adds a database. **Guided setup** does the same in steps: connect, describe the
+  sensors, check. Say whether the readings in it were measured or made up; answers and pages then show
+  it. The password is kept in `.env`.
+
+![Databases]({{ '/assets/images/screenshots/console-databases.png' | relative_url }})
+*A connection with its actions. All 28 sensors of the model have readings in it.*
+
+See [Data sources]({{ '/docs/data-sources/' | relative_url }}).
+
+### Integrations
+
+Data from other services, such as the weather (`feeds.yaml`), and the ways to send an alert
+(`channels.yaml`), with **Test-send**. Both files are edited on **Files**.
+
+### Demonstration
+
+Made-up sensors that can be switched on to try a kind of question before the building measures it. They are
+described in `datasources.yaml`, and switching needs `DATASOURCE_TOGGLES_ENABLED=true`. Leave them off for
+a building with sensors of its own. The panel on the right counts how many sensors of the building are
+real, simulated or not stated.
+
+## People
+
+### Ask (test)
+
+Asks a question as people do in the chat and shows the answer, with its chart if it has one and with where
+it came from. **Looked up** in that panel names what was read: which quantity, where, and from when to when.
+The suggestions below the box are made from what this building can answer.
+
+![Ask]({{ '/assets/images/screenshots/setup-ask.png' | relative_url }})
+*A question asked in the console.*
+
+### Questions & reports
+
+**Questions without an answer** lists what people asked and did not get, how often, why, and a button to the
+page where it can be added: a register, a document, a sensor, or an answer you write yourself on
+**Ontology**. Who asked is not shown. **Reports** lists the faults, complaints, safety matters and
+ideas that people sent in the chat, and the alerts that the building's own rules raised. Change the status of
+a report as it is dealt with.
+
+![Questions without an answer, and reports]({{ '/assets/images/screenshots/console-questions.png' | relative_url }})
+*What people did not get is the best guide to what to add next.*
+
+### Users & Access
+
+Accounts, each with a role: *admin*, *facility manager*, *analyst*, *operator*, *occupant* or *read only*. Add
+an account, change its role, set a new password or delete it. One account serves this console and the chat:
+the person signs in to the chat with the email and the same password. A new password works in both at once
+and ends the sessions of that person in the console; a deleted account can use neither, and its
+conversations are deleted with it. An account without an email is for the console only.
+
+For a building that was set up before this was joined, put the chat's own administrator in
+`OPENWEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD`. Without them the two keep separate accounts, and the
+page says so when you save.
+
+**Role → data-source access** limits a role to some of the demonstration sources. What each role may do is
+listed in [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}).
+
+## System
+
+### AI & Models
+
+The language model that reads questions and writes answers: Ollama on this computer, any service that speaks
+the OpenAI protocol, Ollama Cloud or OpenAI. **Fetch** lists the models that are there, and **Test
+connection** tries it. Save, then restart. The second card is the model for searching documents by
+meaning; after a change of that one the documents have to be indexed again.
+
+### Settings (.env)
+
+Every setting, with a filter. Passwords and keys are hidden; leave such a field as it is to keep its value.
+**Config backup** downloads what was set in the console, without passwords. What each setting does is in
+[Configuration]({{ '/docs/configuration/' | relative_url }}).
+
+### Services, Health and Audit
+
+**Services** opens the tools that belong to OntoSage, such as the GraphDB workbench. **Health** shows
+whether each part works now. **Audit** lists the last 200 changes made in the console: who, what, when and
+whether it worked, failed attempts included.
+
+### Guide
+
+A short version of this page inside the console.
+
+## How it is built
+
+```mermaid
+%% caption: The console is a static page. nginx serves it and passes its calls to the orchestrator, which checks the permission of each one as for any other client.
 flowchart LR
-    B(["Browser<br/>127.0.0.1:3001"]):::user --> N["config-panel<br/>nginx + static HTML/JS"]
-    N -- "/api, /auth,<br/>/health, /chat" --> O["Orchestrator :8000<br/>require_permission()"]:::check
+    B(["Browser<br/>127.0.0.1:3001"]):::user --> N["config-panel<br/>nginx, HTML, JavaScript"]
+    N -- "/api, /auth,<br/>/health, /chat" --> O["Orchestrator :8000<br/>checks the permission"]:::check
     O --> G[("GraphDB, Redis,<br/>PostgreSQL, Qdrant")]:::store
-    O --> F["input/ files<br/>and .env"]:::answer
+    O --> F["The building's folder<br/>input/, and .env"]:::answer
 
     classDef user fill:#f1f5f9,stroke:#475569
     classDef check fill:#fffbeb,stroke:#d97706
@@ -26,311 +300,12 @@ flowchart LR
     classDef answer fill:#e0f2fe,stroke:#0284c7
 ```
 
-Every action calls the same permission-checked endpoints listed in the
-[API reference]({{ '/docs/api-reference/' | relative_url }}). The page itself loads without signing
-in; anything that reads or changes configuration needs a session, and most tabs need an account
-with `system:admin`.
-
-> `frontend/` in the repository holds an older React admin portal. No compose service serves it;
-> the console described here is the one to use.
-
-The console has **13 tabs**, in this order: Overview, Data Sources, Ask (test), AI & Models,
-Services, Integrations, Settings (.env), Databases, Ontology, Users & Access, Health, Audit, Guide.
-The page header has a light/dark theme switch, a Help button and a pill showing whether the
-data-source feature is on.
-
-```mermaid
-%% caption: The 13 tabs, grouped by what you come to do.
-mindmap
-  root((Admin console))
-    Onboard a building
-      Ontology
-      Databases
-      Data Sources
-    Try it
-      Ask test
-    Run it
-      Overview
-      Health
-      Services
-      Audit
-    Configure
-      AI and Models
-      Settings env
-      Integrations
-      Users and Access
-    Learn
-      Guide
-```
-
-> **About the screenshots.** Images in `admin-portal-screenshots/` were taken in July 2026 on the
-> same 13-tab layout; button labels and badge wording have changed slightly since. The Overview
-> and Ontology tab images (under `assets/images/screenshots/`) come from the current build.
-> Figures shown in any screenshot belong to the building that was active at the time.
-
-## Signing in
-
-Click **Sign in** at the bottom of the sidebar. The console keeps the session token in the
-browser and shows *signed in · &lt;user&gt;*. The first admin account comes from
-`ADMIN_USERNAME` and `ADMIN_PASSWORD` in `.env` (see [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }})).
-
-![Admin console sign-in modal]({{ '/admin-portal-screenshots/00-login.png' | relative_url }})
-*The sign-in dialog. Admin actions need a `system:admin` account.*
-
-Without signing in you can see the Overview tiles that come from public endpoints, the data-source
-list, Health and the Guide. Ask (test) needs any signed-in account.
-
-**When a change needs a restart.** After a change that is read at boot (`.env`, building
-identity), a notice appears with the command `docker compose up -d orchestrator` and a copy
-button. The **Restart service** button restarts the orchestrator process, which reloads code but
-does **not** re-read `.env`; for `.env` changes use the recreate command.
-
-```mermaid
-%% caption: Which restart a change needs. Restart service reloads the process but keeps the environment the container was created with.
-flowchart LR
-    C(["A change"]):::user --> Q{"Read from .env or the<br/>building identity at boot?"}:::check
-    Q -- yes --> R1["docker compose up -d orchestrator<br/>recreates the container"]:::answer
-    Q -- no --> R2["Restart service<br/>reloads the process"]
-
-    classDef user fill:#f1f5f9,stroke:#475569
-    classDef check fill:#fffbeb,stroke:#d97706
-    classDef answer fill:#e0f2fe,stroke:#0284c7
-```
-
-## Overview
-
-Tiles for the number of enabled data sources (and whether the feature is on), services healthy
-out of those `/health` reports, the active building, and, when signed in as admin, the language
-model provider and model, the embedding model and its width, and the number of user accounts and
-roles. Buttons below jump to the common flows: **Connect data**, **Try a question**,
-**Manage data sources**, **AI & Models** and **How to use this console**.
-
-![Admin console Overview tab]({{ '/assets/images/screenshots/admin-overview.png' | relative_url }})
-*Overview tiles: data sources, services, active building, language model, embeddings, users.*
-
-## Data Sources
-
-Works when `DATASOURCE_TOGGLES_ENABLED=true`. Each card is a synthetic data source defined in
-`input/datasources.yaml` (occupancy, energy, noise, indoor air quality, light, equipment, water,
-complaints and others). Switching a source **on** loads its Brick triples into its own named
-graph, so the matching questions become answerable; **off** clears that graph, and those
-questions are declined with a message naming the source.
-
-- **Regenerate** writes fresh synthetic readings into the source's table; **Preview** shows a
-  sample series without writing; **Capabilities** lists the questions the source makes
-  answerable.
-- **Enable all**, **Reset (clean slate)** (switch everything off and flush the answer cache) and
-  **+ Add source**.
-- The side panel has a **provenance legend** (which system each answer chip refers to) and a
-  **live data provenance** summary, counted from the active building's graph: which backend each
-  sensor reads from and whether that backend holds real or synthetic data.
-
-Switching sources needs `config:write`.
-
-![Admin console Data Sources tab]({{ '/admin-portal-screenshots/02-data-sources.png' | relative_url }})
-*Source cards with their switches and the provenance legend.*
-
-## Ask (test)
-
-Runs a question through the real pipeline (`POST /chat`) and shows the answer, the routed
-intent and, when `DATASOURCE_TOGGLES_ENABLED=true`, the provenance chips of the sources it used. Use it to confirm that a change took effect,
-for example that switching a source on makes its question answerable. Suggested questions are
-offered as buttons ("What is the noise level on floor 5?", "How many temperature sensors are
-there?").
-
-![Ask tab with an answer]({{ '/admin-portal-screenshots/03b-ask-answer.png' | relative_url }})
-*An answer with its source chips and the routed intent.*
-
-## AI & Models
-
-Shows and sets the language model provider and model, and the embedding backend. The tab offers
-**Local Ollama**, a **Hosted gateway (OpenAI-compatible)**, **Ollama Cloud** and **OpenAI**. For
-local Ollama, **Fetch installed** lists the models actually present; for the hosted gateway,
-**Fetch served** lists the models it serves; **Test connection** checks the endpoint. API keys
-are shown only as *set* or *not set*. **Save** writes `.env`; the change applies after the orchestrator is
-recreated, because model clients are built at boot. Switching the embedding backend changes the
-vector width and invalidates existing indexes, so rebuild them afterwards (Ontology tab, Semantic
-search index).
-
-![Admin console AI & Models tab]({{ '/admin-portal-screenshots/04-ai-models.png' | relative_url }})
-*Provider choice, model, endpoint test, and the embedding backend.*
-
-## Services
-
-Cards for the attached tools, each with a live online or offline status and an **Open** button
-that launches the tool's own interface in a new tab: GraphDB workbench, Qdrant dashboard,
-Adminer, the artefact file server, the orchestrator's OpenAPI page, the rag-service, Open WebUI
-and Ollama, and optional tools (Grafana, Prometheus, the MCP server, pgAdmin) that run only when
-they are enabled in the compose file.
-
-![Admin console Services tab]({{ '/admin-portal-screenshots/05-services.png' | relative_url }})
-*Attached tools with live status.*
-
-## Integrations
-
-Read-only view of live data feeds (`input/feeds.yaml`) and notification channels
-(`input/channels.yaml`), with **Test-send** for a channel. Feeds and channels are edited in their
-YAML files, which keep their inline documentation.
-
-![Admin console Integrations tab]({{ '/admin-portal-screenshots/06-integrations.png' | relative_url }})
-*Weather feeds and a notification channel.*
-
-## Settings (.env)
-
-- **Config backup & restore**: download a bundle of console-managed configuration (data
-  sources, database connections, role access, switch states). `.env` secrets are never included.
-  Restore validates every file before writing any.
-- **Environment (.env)**: every key of the root `.env` as an editable table with a filter.
-  Values of keys that look like secrets are masked; leave a masked field alone to keep its value,
-  or type a new one to replace it. **+ Add credential** adds a key. **Save changes** writes the
-  file; recreate the orchestrator to apply.
-
-See [Configuration]({{ '/docs/configuration/' | relative_url }}) for what each key does.
-
-## Databases
-
-One card per database connection: the curated registry (`input/database_registry.yaml`) plus
-connections added here (`database_registry.custom.yaml`; the curated file is never rewritten).
-Badges show **curated**, **real** or **synthetic**, and **active** (listed under
-`storage.databases` in `building.yaml`) or dormant. **Active only** filters the list.
-
-Per connection:
-
-- **Test**: connect and time a trivial query.
-- **Data**: row count, distinct sensors and recent rows of a table.
-- **Register sensors**: describe the connection's sensors as triples, by a points form, CSV or
-  Brick Turtle. Each sensor gets its real time-series id and `ref:storedAt bldg:<key>`, so its
-  questions are routed to this database. Registration applies immediately.
-- **Verify**: compares sensors declared in the graph with ids that actually have rows.
-
-**+ Add connection** stores credentials in `.env` and the entry in the custom registry, and
-reloads the adapters so the connection can be used straight away. **Guided setup** walks through
-connect, describe sensors and verify in one flow. **Load demo database** pre-fills a connection
-to the optional `demo-mysql` service (start it first with
-`docker compose --profile demo up -d demo-mysql`).
-
-![Admin console Databases tab]({{ '/admin-portal-screenshots/08-databases.png' | relative_url }})
-*Connection cards with their badges and actions.*
-
-![Databases guided setup]({{ '/admin-portal-screenshots/08b-guided-setup.png' | relative_url }})
-*The guided setup: connect, describe the sensors, verify.*
-
-A question becomes answerable only when both halves exist: the sensor in the graph and its
-readings in a registered database. See [Data sources]({{ '/docs/data-sources/' | relative_url }}).
-
-## Ontology
-
-Everything about the knowledge graph, from top to bottom.
-
-**Coverage line.** How many declared sensors are actually answerable.
-
-**Building identity.** Building id (read-only), name, ontology namespace and prefix, saved to
-`input/building.yaml`. The `bldg:` prefix is only a label; the namespace is what makes triples
-belong to this building, and it must match the `@prefix bldg:` in every Turtle file. Set it before
-loading triples. Applies after a restart.
-
-**Semantic search index.** Status of the GraphDB similarity index used to find sensors by
-meaning. It rebuilds by itself after sensors are added or Turtle is uploaded; **Rebuild now** is
-for bulk loads done outside the console.
-
-**Building capabilities.** Amenities answered in plain English (prayer room, lift, café,
-showers). The type list in **+ Add capability** comes from the
-[OCBV schema]({{ '/docs/ocbv-schema/' | relative_url }}) (its subclasses of `ontosage:Amenity` and
-`ontosage:KnowledgeTopic`). Below Type, ID and Label the dialog draws the fields the schema
-gives that type, read from each datatype property's `rdfs:domain`: every type gets lay terms,
-category, opening hours and a note; an amenity adds a location and floor; a knowledge topic adds
-an answer, a link, contact details and who to report to; a procedure adds steps and a
-maintenance issue a default priority. Switching type keeps what you have typed.
-
-**Add capability** saves the entry as triples in `input/<id>_capabilities.ttl` (a backup of the
-previous file goes to `input/.trash/`), loads it into the graph, and clears the caches that could
-hold an older answer, so the next question can use it. The file is rewritten as a whole when you
-add or delete an entry, so comments you wrote in it by hand are not kept; edit it by hand instead
-if you need them.
-
-![The Add capability dialog]({{ '/assets/images/screenshots/admin-capabilities.png' | relative_url }})
-*The Add capability dialog with the fields the schema gives an amenity.*
-
-**Named graphs.** Every `input/*.ttl` is loaded into its own named graph at startup. Dropping a
-file graph (`urn:ontosage:ttl:<file>`) moves its file to `input/.trash/`, so the drop survives a
-restart.
-
-![Named graphs]({{ '/assets/images/screenshots/admin-ontology-graphs.png' | relative_url }})
-*Named graphs with their triple counts.*
-
-**Upload TTL.** Paste Turtle, **Validate** (parse only, no write), then **Upload**. A graph named
-`urn:ontosage:ttl:<file>` is also written to `input/<file>` and survives a restart; other graph
-names live in GraphDB only.
-
-![Validating Turtle before upload]({{ '/assets/images/screenshots/admin-ttl-validate.png' | relative_url }})
-*Validation reports the triple count and prefixes, or the parse error.*
-
-![Turtle uploaded into a named graph]({{ '/assets/images/screenshots/admin-ttl-uploaded.png' | relative_url }})
-*After upload, the new graph appears in the list.*
-
-**SPARQL browser.** Read-only `SELECT` and `ASK` against the live graph.
-
-![SPARQL browser]({{ '/assets/images/screenshots/admin-sparql.png' | relative_url }})
-*A query and its results.*
-
-**Documents.** Upload a policy, manual or contact sheet as `.md`, `.txt` or `.pdf`. The file is
-saved to `input/documents/` and the document index is rebuilt; the status line follows that job
-and reports how many passages were indexed. A PDF is read through its text layer, so a scanned PDF
-with no text is stored but reported as not indexed (there is no OCR). Each listed file is marked
-**indexed** or **not indexed**. Indexed documents answer questions such as "what is the wifi
-policy?". Deleting a file removes it from the index.
-
-**Floor plans.** Upload a PDF or DWG for a floor number, with an optional label (the active
-building id by default). It is stored as `<label> floor <N>.<ext>` and ingested into the floor-plan
-registry. A DWG gives room polygons, areas and adjacency; a PDF gives the drawing.
-
-![Documents and floor-plan upload]({{ '/assets/images/screenshots/admin-knowledge-files.png' | relative_url }})
-*Document upload on the left, floor-plan upload on the right.*
-
-Writing and editing Turtle by hand is covered in
-[Write TTL for your building]({{ '/docs/write-ttl/' | relative_url }}) and
-[Edit TTL in a running system]({{ '/docs/edit-ttl/' | relative_url }}).
-
-## Users & Access
-
-- **User accounts**: create an account (user name, a password of 12 or more characters with a
-  show/hide switch, a role), change a role from the dropdown, set a new password, or delete. A
-  password reset ends that user's sessions.
-- **Role → data-source access**: tick the data sources each role may use when answering. A role
-  with nothing ticked and **All** off is unrestricted (access control here is opt-in), and
-  `admin` always has full access. Saved to `input/role_datasource_access.yaml` and applied to the
-  next question.
-
-See [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}) for what roles permit and how a
-role change reaches people who are already signed in.
-
-## Health
-
-Live orchestrator status from `/health`: overall state, response time, each dependency
-(PostgreSQL, MySQL, GraphDB, Redis, Qdrant, rag-service, code-executor) and the circuit breakers
-that protect the language model and MySQL. **Auto-refresh (5s)** is optional.
-
-![Admin console Health tab]({{ '/admin-portal-screenshots/11-health.png' | relative_url }})
-*Dependencies and circuit breakers.*
-
-## Audit
-
-The most recent 200 mutating admin actions: time, user and role, method, path and status. Every
-`POST`, `PUT`, `DELETE` or `PATCH` to `/api/v1/admin/*` or `/api/v1/datasources` is recorded,
-including failed and unauthenticated attempts.
-
-## Guide
-
-A short in-console primer: the two halves a data source needs (triples in the graph, rows in a
-database), a tab summary, a four-step demonstration of switching a capability on, connecting an
-external database, switching the model, and roles.
-
-![Admin console Guide tab]({{ '/admin-portal-screenshots/13-guide.png' | relative_url }})
-*The in-console guide.*
+The source is in `config-panel/html/`: plain HTML and JavaScript without a build step. The calls it makes are
+listed in the [API reference]({{ '/docs/api-reference/' | relative_url }}). `frontend/` in the repository
+holds an older portal that no service starts.
 
 ## See also
 
-- [Onboard a building]({{ '/docs/onboarding-building/' | relative_url }}): the console in a full onboarding.
-- [OCBV vocabulary]({{ '/docs/ocbv-schema/' | relative_url }}): the schema behind the capability form.
-- [Configuration]({{ '/docs/configuration/' | relative_url }}): the keys behind the Settings tab.
-- [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}): the roles behind Users & Access.
+- [Set up a new building]({{ '/docs/new-building/' | relative_url }}): the console in order of use.
+- [Files of a building]({{ '/docs/building-files/' | relative_url }}) and [Registers]({{ '/docs/registers/' | relative_url }}): what each file and register may contain.
+- [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}): the roles.

@@ -655,8 +655,8 @@ Two further checks are worth running:
 # contradictory sensor typing, references to subjects no file declares, identity collisions.
 STRICT_SECRETS=false python -c "from orchestrator.services.input_validators import validate_building_input, format_validation_report; from pathlib import Path; ok, r = validate_building_input('riverside', Path('input')); print(format_validation_report(r))"
 
-# The swap script's checks, without changing anything (folder riverside/ beside input/):
-STRICT_SECRETS=false python scripts/swap_building.py --to riverside --dry-run --input-root .
+# What OntoSage understands of the whole folder, and what to put right:
+python scripts/read_back.py riverside
 ```
 
 ---
@@ -673,7 +673,7 @@ STRICT_SECRETS=false python scripts/swap_building.py --to riverside --dry-run --
 | A floor or room question misses sensors | `brick:hasLocation "Room 1.01"` (a string) instead of `brick:hasLocation bldg:Room1.01`. | Relations take IRIs. Strings are only for labels, text fields and identifiers. |
 | Answers mix two series for one sensor | Two references on one point: two `[ ... ]` blocks, or the same point described in two files with different identifiers. | Keep one reference per point; point `ashrae:` and `ref:` at the same node. |
 | An atrium is never counted or ranked as a room | `brick:Common_Space` is not a subclass of `brick:Room`. | Also type it `brick:Room`. |
-| A file's mistakes are never reported | Its name contains `brick`, `rec`, `s223` or `schema`, so the check skips it. | Rename it. |
+| A file's mistakes are never reported | Its name contains `brick`, `s223` or `schema`, or `rec` as a word of its own, so the check takes it for a shared vocabulary and skips it. | Rename it. |
 | A TTL file is never loaded | It is in a sub-folder of `input/`. | Move it to `input/`. |
 | GraphDB rejects a file that parses locally | Relative IRIs such as `<Room1.01>` with no `@base`. | Use `bldg:` names, or declare `@base` equal to the namespace. |
 
@@ -688,7 +688,7 @@ without its `@prefix bldg:` line:
 
 ## Check your graph with SPARQL
 
-Run these in the console's SPARQL browser (Ontology tab), which accepts `SELECT` and `ASK`, or in
+Run these in the console's SPARQL browser (Ontology page), which accepts `SELECT` and `ASK`, or in
 the GraphDB workbench at `http://localhost:7200`. Replace the `bldg:` namespace with yours.
 
 Rooms (the same count the readiness check uses):
@@ -837,7 +837,7 @@ SELECT ?p ?kind ?status WHERE {
 ```
 
 When the graph looks right, load it and ask questions: see
-[Onboard a Building]({{ '/docs/onboarding-building/' | relative_url }}). To change it while the
+[How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}). To change it while the
 system runs, see [Edit TTL in a Running System]({{ '/docs/edit-ttl/' | relative_url }}).
 
 ## See also

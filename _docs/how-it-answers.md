@@ -17,6 +17,11 @@ follow-up questions in [Conversations and Follow-ups]({{ '/docs/conversation/' |
 
 Paths below are relative to the `orchestrator/` package unless they start with `shared/`.
 
+> **Two ways of answering.** A building made with `scripts/new_building.py` lets the model look things up
+> in the building's own data first, between steps 7 and 8 below, and asks the lane only when that gives no
+> answer that passes its checks. The bundled buildings start with this off. It has its own page:
+> [Looking Things Up]({{ '/docs/lookups/' | relative_url }}).
+
 ## The short version
 
 1. A request arrives on one of the chat entry points in `main.py`.
@@ -42,7 +47,7 @@ Paths below are relative to the `orchestrator/` package unless they start with `
 ```mermaid
 %% caption: The path of one question. Purple steps call a language model; amber steps are checks; the red branch is the honest decline when a named place is not in the graph.
 flowchart TD
-    A(["Client: Open WebUI, admin console Ask tab, or API"]):::user --> B["Entry point in main.py<br/>/v1/chat/completions, /chat, /chat/stream, websocket /stream"]
+    A(["Client: Open WebUI, admin console Ask page, or API"]):::user --> B["Entry point in main.py<br/>/v1/chat/completions, /chat, /chat/stream, websocket /stream"]
     B --> C["Load conversation state (Redis)<br/>refill history from Postgres<br/>prune results about a place the user has left<br/>inject session summary"]
     C --> D{"Response cache hit?<br/>_serve_from_cache"}
     D -- yes --> Z(["Cached answer and its evidence record"]):::answer
@@ -79,7 +84,7 @@ built in `workflow/_graph.py`).
 | Route | Used by | Authentication |
 |---|---|---|
 | `POST /v1/chat/completions` | Open WebUI and any OpenAI-compatible client. Streams Server-Sent Events when the request sets `stream: true`. | `_oai_auth`: a bearer token matching one of the keys in `PIPELINE_API_KEY` (comma-separated). The default placeholder key is never accepted. |
-| `POST /chat` | The admin console's Ask tab and scripts. | A session token, through `require_permission("metadata:read")`. |
+| `POST /chat` | The admin console's Ask page and scripts. | A session token, through `require_permission("metadata:read")`. |
 | `POST /chat/stream` | Clients that want progress messages before the answer. | Session token. |
 | `WS /stream` | WebSocket clients. | Checked by `_authenticate_websocket` before the connection is accepted. |
 

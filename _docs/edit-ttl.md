@@ -49,25 +49,26 @@ from the next fresh deployment.
 
 ---
 
-## Open the Ontology tab
+## Open the Ontology page
 
 The admin console is served at `http://127.0.0.1:3001` and listens on the local machine only.
 Sign in with an admin account; the console checks the role against the server and refuses other
-roles. Open **Ontology** in the left-hand menu. From top to bottom the tab shows:
+roles. Open **Ontology** in the left-hand menu. From top to bottom the page shows:
 
-1. **Sensor data coverage**: how many datasource-linked sensors have readings, and how many
-   reported in the last 24 hours.
-2. **Building identity**: building id (read-only), name, ontology namespace and prefix.
-3. **Semantic search index**: the state of the similarity index used to find sensors by meaning,
+1. **Search by meaning**: the state of the similarity index used to find sensors by meaning,
    with **Rebuild now**.
-4. **Building capabilities**: the amenities and knowledge topics in the graph, each with
-   **Delete**, and **+ Add capability**.
-5. **Named graphs**: every named graph with its triple count. Graphs backed by an `input/` file
-   carry a *file* badge. Each has **Drop**.
-6. **Upload TTL** and the **SPARQL browser**, side by side.
-7. **Documents** and **Floor plans** uploads.
+2. **Amenities and written answers**: the amenities and knowledge topics in the graph, each with
+   **Change** and **Delete**, and **+ Add one**.
+3. **Loaded model files**: the building's own graphs with the number of statements in each. A file has
+   **Take out**; a register has **Open Records**. Below them, folded, are the vocabularies that come with
+   OntoSage, which cannot be taken out.
+4. **Add Turtle by hand** and the **SPARQL browser**, side by side.
 
-![Ontology tab: the named graphs list with triple counts]({{ '/assets/images/screenshots/admin-ontology-graphs.png' | relative_url }})
+The building's name and namespace are on the **Get started** page. Whole files, documents and
+floor plans are added on the **Files** page, which checks a file before it is saved and keeps the
+one it replaces.
+
+![Ontology page: the named graphs list with triple counts]({{ '/assets/images/screenshots/admin-ontology-graphs.png' | relative_url }})
 *Named graphs in the active building. A graph called `urn:ontosage:ttl:<file>` is backed by that
 file in `input/`.*
 
@@ -89,7 +90,7 @@ calls can return HTTP 429.
 
 ## Building identity
 
-**Save** writes `ontology_namespace`, `ontology_prefix` and `building_name` to
+On the **Get started** page, **Save** writes `ontology_namespace`, `ontology_prefix` and `building_name` to
 `input/building.yaml` (`PUT /api/v1/admin/building/config`). The namespace must end in `#` or
 `/`. The file is read at start-up, so the change applies after a restart.
 
@@ -101,17 +102,15 @@ files first, check them offline, then save and restart.
 
 ## Validate and upload TTL
 
-Paste Turtle into **Upload TTL**, set **Named graph**, and press **Validate**, then **Upload**.
+Paste Turtle into **Add Turtle by hand**, set **Named graph**, and press **Validate**, then **Upload**.
 
 ![Validating pasted Turtle before upload]({{ '/assets/images/screenshots/admin-ttl-validate.png' | relative_url }})
-*Validate parses the Turtle and reports the number of triples and prefixes.*
+*Validate says how many statements were read, or which line is wrong.*
 
-**Validate** (`POST /api/v1/admin/ontology/validate`) parses the text with rdflib and reports
-`Valid: N triples, M prefixes` or the parse error. Nothing is written. It does **not** check that
-the text declares your building's `bldg:` prefix. Because an upload into a file graph becomes a
-file in `input/`, a file without the prefix will stop the next start. Paste text that declares it,
-or run the [offline check]({{ '/docs/write-ttl/#validate-offline-before-a-restart' | relative_url }})
-before you restart.
+**Validate** (`POST /api/v1/admin/ontology/validate`) reads the text and says how many statements it
+holds, or which line is wrong. Nothing is written. For a file graph it also runs the check that the
+start of OntoSage runs, so text whose `bldg:` prefix belongs to another building is refused here and
+cannot stop the next start.
 
 **Upload** (`POST /api/v1/admin/ontology/upload`) behaves differently for the two kinds of graph.
 
@@ -126,10 +125,10 @@ before you restart.
    is updated so a restart does not load it again.
 5. A rebuild of the semantic search index is queued.
 
-The console reports `Uploaded · saved to <file name>`.
+The console reports *Uploaded, and saved as `<file name>`*.
 
 **Into any other graph** (for example `urn:ontosage:custom:notes`): the triples are appended in
-GraphDB only and the console reports `Uploaded · GraphDB only`. No file is written, so the
+GraphDB only, and the console says so. No file is written, so the
 triples are lost if GraphDB's volume is reset and a new deployment will not have them. The
 upload is refused if the graph's local name matches a file in `input/`
 (`urn:ontosage:custom:riverside_points` beside `input/riverside_points.ttl`), because the start-up
@@ -137,9 +136,7 @@ loader would then hold the same file in two graphs and every point in it would b
 the error names the file graph to use instead. Uploaded `ontosage:AccessPolicy` triples are
 reloaded into the access-policy enforcement at once.
 
-![An upload into a custom graph, reported as GraphDB only]({{ '/assets/images/screenshots/admin-ttl-uploaded.png' | relative_url }})
-*An upload into `urn:ontosage:custom:...` is written to GraphDB only. Use a
-`urn:ontosage:ttl:<file name>` graph to keep the triples in `input/`.*
+Use a `urn:ontosage:ttl:<file name>` graph to keep the triples in `input/`.
 
 ### Upload adds; it never removes
 
@@ -171,18 +168,18 @@ python -c "import json, sys; print(json.dumps({'ttl': open(sys.argv[1], encoding
 
 ## List and drop named graphs
 
-`GET /api/v1/admin/ontology/graphs` returns every named graph with its triple count; the console
-sorts them by size.
+`GET /api/v1/admin/ontology/graphs` returns every named graph with its triple count, and
+`comes_with_ontosage` for the shared vocabularies.
 
-**Drop** (`DELETE /api/v1/admin/ontology/graphs/<graph>`):
+**Take out** (`DELETE /api/v1/admin/ontology/graphs/<graph>`):
 
 - For a file graph, the backing file is moved to `input/.trash/<file name>.<timestamp>.deleted`,
-  the graph is dropped, and the file's upload record is cleared. The drop survives a restart.
-  To undo it, move the file back to `input/` under its original name and restart.
+  the graph is dropped, and the file's upload record is cleared. It stays out after a restart.
+  To undo it, open **Files** and put the file back from **Taken away**.
 - For any other graph, only the triples in GraphDB are removed.
 
-Dropping a shared schema graph (Brick, OCBV, HBCO) removes vocabulary every answer depends on.
-Do not drop those.
+The shared vocabularies (Brick, OCBV, HBCO) are what every answer depends on. A request to take one out is
+refused with status 409.
 
 ---
 
@@ -209,7 +206,7 @@ Useful checks are listed in
 
 ## Capabilities
 
-**Building capabilities** lists every `ontosage:Amenity` and `ontosage:KnowledgeTopic` with its
+**Amenities and written answers** lists every `ontosage:Amenity` and `ontosage:KnowledgeTopic` with its
 label and location (`GET /api/v1/admin/capabilities`). The same response lists the capability
 types the loaded OCBV schema allows: the subclasses of `ontosage:Amenity` (for example
 `PrayerRoom`, `Cafe`, `ShowerFacility`, `ToiletFacility`, `Lift`) and of
@@ -218,24 +215,28 @@ the schema appears in that list without a code change.
 
 ### Add a capability
 
-**+ Add capability** opens a dialog with **Type** (from the schema's list), **ID** and **Label**,
-and below them the fields the schema gives the chosen type: lay terms, category, opening hours and
-a note for every type; location and floor for an amenity; answer, link, contact and report-to for
-a knowledge topic; steps for a procedure; priority for a maintenance issue. Fill in the **lay
-terms**: questions reach a capability through them, so one with only a label is rarely found.
+**+ Add one** opens a dialog that asks **What it is** (from the schema's list), its **Name** and a
+**Code**, which is made from the name when you leave it empty. Below them are the fields the schema gives the
+chosen type: the words people use, a group, when it is open and a note for every type; where it is and its
+floor for an amenity; the answer, a web page, a contact and where to report for a knowledge topic; steps for
+a procedure; priority for a maintenance issue. Fill in the **words people use to ask for it**: questions
+reach an entry through them, so one with only a name is rarely found.
 
-**Add capability** writes the triples to `input/<building_id>_capabilities.ttl` (the previous file
+**Change** opens an entry in the same dialog. Anything the file says of it that the dialog cannot show is
+kept. A new entry with the code of one that is there is refused, so nothing is replaced by accident.
+
+Saving writes the triples to `input/<building_id>_capabilities.ttl` (the previous file
 is backed up to `input/.trash/`), reloads that graph and clears the answer, routing and lay-term
 caches, so the next question can use the new entry without a restart. Adding or deleting rewrites
 the whole file, so hand-written comments in it are not kept.
 
-![The Add capability dialog]({{ '/assets/images/screenshots/admin-capabilities.png' | relative_url }})
-*The console's Add capability dialog, showing the fields for an amenity.*
+![The dialog that adds an amenity or a written answer]({{ '/assets/images/screenshots/setup-written-answer.png' | relative_url }})
+*The dialog, showing the fields for information that is given as an answer.*
 
 `POST /api/v1/admin/capabilities` does the same from a script: it takes plain fields and writes
 the Turtle for you. `id`, `type`
 and `label` are required; `id` must start with a letter and contain only letters, digits, `_`,
-`.` and `-`.
+`.` and `-`. An `id` that is in use is refused, unless `"replace": true` is sent with it.
 
 ```bash
 curl -s -X POST http://127.0.0.1:8000/api/v1/admin/capabilities \
@@ -312,8 +313,8 @@ curl -s http://127.0.0.1:8000/api/v1/admin/reindex -H "Authorization: Bearer $TO
 curl -s http://127.0.0.1:8000/api/v1/admin/reindex/similarity-status -H "Authorization: Bearer $TOKEN"
 ```
 
-In the console, **Rebuild now** under *Semantic search index* starts `ontology_similarity`, and
-the line beside it says *Rebuilding* until the index is ready. Questions that name a sensor's
+In the console, **Rebuild now** under *Search by meaning* starts `ontology_similarity`, and
+the line below it says *Being made again* until the index is ready. Questions that name a sensor's
 class or name work before the rebuild finishes; questions phrased by meaning wait for it.
 
 ---
@@ -321,8 +322,9 @@ class or name work before the rebuild finishes; questions phrased by meaning wai
 ## What happens on restart
 
 Restart the orchestrator with `docker compose restart orchestrator`, or with **Restart service**
-when the console shows a restart notice. Changes to `.env` need `docker compose up -d
-orchestrator` instead: a restart keeps the environment the container was created with.
+when the console shows a restart notice. Settings saved in the console are applied by that button too.
+Changes made in `.env` by hand need `docker compose up -d orchestrator` instead: a restart keeps the
+environment the container was created with.
 
 At start-up, in this order:
 
@@ -413,11 +415,11 @@ Work from the graph outwards, one step at a time:
    SELECT ?lay WHERE { bldg:PrayerRoom_1_05 ontosage:layTerms ?lay }
    ```
 
-   No row: the upload went somewhere else (check **Named graphs**) or the restart skipped the file.
-2. **It is in the right graph.** The graph's triple count in **Named graphs** changed, and the
+   No row: the upload went somewhere else (check **Loaded model files**) or the restart skipped the file.
+2. **It is in the right graph.** The graph's triple count in **Loaded model files** changed, and the
    file in `input/` contains the triple.
 3. **The caches are flushed** (above).
-4. **The question is answered.** Use the console's **Ask (test)** tab or the chat interface, and
+4. **The question is answered.** Use the console's **Ask (test)** page or the chat interface, and
    ask in the words a user would: *"Is there a quiet room?"*. If the graph has the triple and the
    answer still ignores it, flush again and check `docker compose logs orchestrator` for the
    lane that answered.
@@ -429,7 +431,7 @@ the front-matter key, column or value that stopped the lift.
 ## See also
 
 - [Write TTL for Your Building]({{ '/docs/write-ttl/' | relative_url }}): what to write, and the offline check.
-- [Onboard a Building]({{ '/docs/onboarding-building/' | relative_url }}): bringing a building up from its files.
-- [Admin Console]({{ '/docs/admin-console/' | relative_url }}): every tab of the console.
+- [How a building is kept]({{ '/docs/onboarding-building/' | relative_url }}): its files, switching buildings, the start-up check.
+- [Admin Console]({{ '/docs/admin-console/' | relative_url }}): every page of the console.
 - [API Reference]({{ '/docs/api-reference/' | relative_url }}): all endpoints.
 - [Security and RBAC]({{ '/docs/security-rbac/' | relative_url }}): roles and permissions.

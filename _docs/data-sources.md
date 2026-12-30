@@ -13,6 +13,25 @@ at a store, how a store is registered, which database types are supported and ho
 is handled, and what a new adapter must implement. It is for operators connecting a building's
 data and for developers adding a backend.
 
+> **Loading exports, or connecting a database in the browser?** The console does both without any of the
+> files on this page: see [Add the readings]({{ '/docs/new-building/' | relative_url }}#4-add-the-readings).
+
+## The store that comes with OntoSage
+
+A building made with `scripts/new_building.py` has one store from the start, named `readings`: a narrow
+table in the PostgreSQL database that is part of OntoSage. The console's **Readings** page loads CSV
+and Excel exports into it, and so does the command line:
+
+```bash
+python scripts/load_readings.py riverside exports/        # says what it understood
+python scripts/load_readings.py riverside exports/ --go   # loads it
+```
+
+The loader finds out whether a file has a column for each sensor or a row for each reading, matches the
+names to the sensors of the model, converts units and turns local time into UTC. A reading that is there
+already is not added twice. A database that already holds the readings is read where it is; that is what
+the rest of this page is about.
+
 ## Two halves, joined by a key
 
 A reading question needs both of these:
@@ -111,8 +130,8 @@ databases:
 
 - `${VAR}` and `${VAR:-default}` are replaced from the environment when the file is loaded, so
   credentials stay in `.env`.
-- `nature` (`real`, `synthetic`) records where the data comes from; it feeds the provenance
-  shown with answers.
+- `nature` says where the values come from: `real` for measured ones, `synthetic` for made-up ones. It
+  feeds the provenance shown with answers and in the console. Without it the console says "not stated".
 - Only the keys listed under `storage.databases` in `building.yaml` are connected at startup.
   A key that is in the registry but not in that list is skipped, and its sensors fall back to
   the default adapter. Omit `storage.databases` entirely to connect every entry.
@@ -203,7 +222,7 @@ When you load data yourself, write UTC.
 ```mermaid
 %% caption: Registering a database. The console can do steps 2 to 4 for you; step 6 checks the graph half and the rows half separately.
 flowchart TB
-    S1[("1 · Load rows<br/>UTC timestamps")]:::store --> S2["2 · Register the store<br/>database_registry.yaml<br/>or the Databases tab"]
+    S1[("1 · Load rows<br/>UTC timestamps")]:::store --> S2["2 · Register the store<br/>database_registry.yaml<br/>or the Databases page"]
     S2 --> S3["3 · Activate the key<br/>storage.databases"]
     S3 --> S4["4 · Point the sensors<br/>hasTimeseriesId +<br/>storedAt bldg:&lt;key&gt;"]
     S4 --> S5["5 · Restart<br/>and flush caches"]
@@ -229,7 +248,7 @@ flowchart TB
 
    Series ids may be UUIDs or other ids of letters, digits and hyphens (8 to 64 characters).
 2. **Register the store**: add an entry to `input/database_registry.yaml`, or use the console's
-   Databases tab, which writes the overlay and the `.env` credentials for you.
+   Databases page, which writes the overlay and the `.env` credentials for you.
 3. **Activate the key**: add it to `storage.databases` in `building.yaml` (not needed for a
    console-added connection).
 4. **Point the sensors at it**: each sensor's timeseries reference gets
