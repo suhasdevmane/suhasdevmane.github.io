@@ -132,6 +132,8 @@ databases:
   credentials stay in `.env`.
 - `nature` says where the values come from: `real` for measured ones, `synthetic` for made-up ones. It
   feeds the provenance shown with answers and in the console. Without it the console says "not stated".
+- `label` is optional: the name of the store that a reader sees under an answer, for example
+  `label: Room sensors, floors 0 to 4`. Without it the storage key is shown.
 - Only the keys listed under `storage.databases` in `building.yaml` are connected at startup.
   A key that is in the registry but not in that list is skipped, and its sensors fall back to
   the default adapter. Omit `storage.databases` entirely to connect every entry.

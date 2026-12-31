@@ -22,9 +22,9 @@ One line of the waste contractor's monthly return: the weight collected from the
 
 ## Lay terms
 
-Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (46)
+Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (55)
 
-`amount of waste`, `diversion rate`, `diverted from landfill`, `how much did we recycle`, `how much do we recycle`, `how much food waste`, `how much general waste`, `how much recycling`, `how much waste`, `landfill`, `least food waste`, `least general waste`, `monthly waste`, `most food waste`, `most general waste`, `recycling percentage`, `recycling rate`, `recycling rates`, `tonnes diverted`, `tonnes of waste`, `tonnes recycled`, `waste by month`, `waste by stream`, `waste contractor return`, `waste diversion`, `waste diverted`, `waste each month`, `waste figures`, `waste generated`, `waste last month`, `waste over time`, `waste per month`, `waste produced`, `waste return`, `waste returns`, `waste this month`, `waste to landfill`, `waste tonnage`, `waste trend`, `waste weight`, `waste weights`, `weighbridge`, `weight of food waste`, `weight of general waste`, `weight of recycling`, `weight of waste`
+`amount of waste`, `diversion rate`, `diverted from landfill`, `garbage`, `how much did we recycle`, `how much do we recycle`, `how much food waste`, `how much general waste`, `how much gets recycled`, `how much recycling`, `how much refuse`, `how much rubbish`, `how much trash`, `how much waste`, `how much we throw away`, `landfill`, `least food waste`, `least general waste`, `monthly waste`, `most food waste`, `most general waste`, `recycling percentage`, `recycling rate`, `recycling rates`, `rubbish`, `tonnes diverted`, `tonnes of waste`, `tonnes recycled`, `trash`, `waste by month`, `waste by stream`, `waste contractor return`, `waste diversion`, `waste diverted`, `waste each month`, `waste figures`, `waste generated`, `waste last month`, `waste over time`, `waste per month`, `waste produced`, `waste return`, `waste returns`, `waste this month`, `waste to landfill`, `waste tonnage`, `waste trend`, `waste weight`, `waste weights`, `weighbridge`, `weight of food waste`, `weight of general waste`, `weight of recycling`, `weight of waste`, `what we throw away`
 
 ## Class hierarchy
 
@@ -80,12 +80,18 @@ ontosage:WasteReturn a owl:Class ;
     ontosage:layTerms "amount of waste",
         "diversion rate",
         "diverted from landfill",
+        "garbage",
         "how much did we recycle",
         "how much do we recycle",
         "how much food waste",
         "how much general waste",
+        "how much gets recycled",
         "how much recycling",
+        "how much refuse",
+        "how much rubbish",
+        "how much trash",
         "how much waste",
+        "how much we throw away",
         "landfill",
         "least food waste",
         "least general waste",
@@ -95,9 +101,11 @@ ontosage:WasteReturn a owl:Class ;
         "recycling percentage",
         "recycling rate",
         "recycling rates",
+        "rubbish",
         "tonnes diverted",
         "tonnes of waste",
         "tonnes recycled",
+        "trash",
         "waste by month",
         "waste by stream",
         "waste contractor return",
@@ -122,7 +130,8 @@ ontosage:WasteReturn a owl:Class ;
         "weight of food waste",
         "weight of general waste",
         "weight of recycling",
-        "weight of waste" ;
+        "weight of waste",
+        "what we throw away" ;
     rdfs:comment "One line of the waste contractor's monthly return: the weight collected from the building in one month for one stream, how it was weighed, how it was treated and what share of it was diverted from landfill. TONNES, NOT BINS: the collection point register records containers and their fill percentage, which is not a weight. A MONTH IS NOT A FIGURE UNTIL ITS RETURN IS ISSUED -- the current month is held as pending with no weight, so a question about this month has no issued answer and the honest reply is the latest complete month, dated. HOW A WEIGHT WAS OBTAINED MATTERS: a weight estimated from container volume is an estimate and must be reported as one. The building's diverted share is weighted by tonnage, never the average of the stream percentages. Weights are for the whole building: nothing here is per floor, per room or per day."@en ;
     rdfs:subClassOf ontosage:IntervalRecord ;
     skos:example "how much waste did we produce last month? -> WasteReturn where reportingMonth is the latest month whose status is not pending; sum wasteTonnes across streams." .

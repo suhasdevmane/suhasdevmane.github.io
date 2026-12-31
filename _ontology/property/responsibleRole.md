@@ -25,6 +25,7 @@ A ROLE name, never a person identifier (privacy by design).
 
 | Record type | Column | Datatype |
 |---|---|---|
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `responsible_role` | `xsd:string` |
 | [`contract`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#contract) | `owner_role` | `xsd:string` |
 | [`risk_assessment`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#risk_assessment) | `assessor_role` | `xsd:string` |
 | [`work_order`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#work_order) | `trade` | `xsd:string` |

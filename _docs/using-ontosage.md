@@ -51,6 +51,9 @@ name another.
 ![A follow-up question]({{ '/assets/images/screenshots/chat-going-on.png' | relative_url }})
 *The second question does not repeat the place or the time.*
 
+*"Upstairs"* and *"the upper floors"* mean every floor above the ground floor, and the answer says that it
+read them so. If you are asked which room you mean and do not know, name a floor or say *"all of them"*.
+
 Start a **new chat** for a new subject. It keeps answers from picking up something you meant earlier.
 
 ## Charts and files
@@ -93,12 +96,23 @@ OntoSage answers from what the building holds. When something is missing, it say
 
 What you asked is noted without your name for the building's manager, who can add what is missing.
 
+## Safety and emergencies
+
+In an emergency, ring the emergency services or the building's own emergency number first, and do not
+wait for an answer in the chat.
+
+*"Is the building safe right now?"* gets no yes or no, because no record can promise it. You get what is
+recorded as wrong at this moment, each with its place and date, any closure, and who decides. In the same
+way, no exit is called the safest: that depends on where you are and where the danger is. You get the
+exits, the assembly point and the building's evacuation instructions, when the building has recorded them.
+If you say that one way out is blocked, you get the other marked fire exits and the instruction to use the
+stairs and never the lift. A refuge, where people who cannot use the stairs wait for help, is named as that.
+
 ## Report a problem
 
 Say what is wrong and where: *"The tap in the second floor kitchen is dripping"* or *"There is a cable
 across the corridor by 1.03"*. It is saved as a report with a number, and the building's manager sees
-it. Ideas and complaints work the same way. For an emergency, use the building's emergency number and not
-the chat.
+it. Ideas and complaints work the same way.
 
 ## Be told when something happens
 
@@ -127,6 +141,8 @@ what a building needs for each. A quick start for any building:
 - *When is the building open?*
 - *Which room was warmest yesterday afternoon?*
 - *What needs attention this week?*
+- *Which rooms are booked now and stand empty?* (needs a register of bookings and people counts)
+- *How do you keep the use at night low?* (names what the building switches off by itself, and what it does not)
 
 ## See also
 

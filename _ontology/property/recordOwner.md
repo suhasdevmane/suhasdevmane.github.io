@@ -27,6 +27,7 @@ The accountable owner of this record — a role or team, not a person. Named in 
 |---|---|---|
 | [`access_permission`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#access_permission) | `owner` | `xsd:string` |
 | [`av_readiness`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#av_readiness) | `owner` | `xsd:string` |
+| [`building_function`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#building_function) | `owner` | `xsd:string` |
 | [`cleaning_task`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#cleaning_task) | `owner` | `xsd:string` |
 | [`continuity_provision`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#continuity_provision) | `owner` | `xsd:string` |
 | [`cost_line`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#cost_line) | `owner` | `xsd:string` |
@@ -39,6 +40,7 @@ The accountable owner of this record — a role or team, not a person. Named in 
 | [`operating_regime`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#operating_regime) | `owner` | `xsd:string` |
 | [`patrol_checkpoint`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#patrol_checkpoint) | `owner` | `xsd:string` |
 | [`public_event`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#public_event) | `owner` | `xsd:string` |
+| [`saving_measure`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#saving_measure) | `owner` | `xsd:string` |
 | [`service_schedule`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#service_schedule) | `owner` | `xsd:string` |
 | [`waste_collection`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#waste_collection) | `owner` | `xsd:string` |
 

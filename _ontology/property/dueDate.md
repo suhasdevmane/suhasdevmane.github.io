@@ -25,6 +25,7 @@ The schema gives no definition for this term.
 
 | Record type | Column | Datatype |
 |---|---|---|
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `due_on` | `xsd:dateTime` |
 | [`risk_assessment`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#risk_assessment) | `review_due` | `xsd:date` |
 
 ## Turtle

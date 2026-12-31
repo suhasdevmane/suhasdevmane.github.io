@@ -23,7 +23,7 @@ Decimal places a reading of this quantity is meaningfully reported to. A fallbac
 
 ## Used in the schema
 
-30 schema term(s) carry this property:
+34 schema term(s) carry this property:
 
 - [`ontosage:AirFlow`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#AirFlow)
 - [`ontosage:AirQualityIndex`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#AirQualityIndex)
@@ -32,7 +32,9 @@ Decimal places a reading of this quantity is meaningfully reported to. A fallbac
 - [`ontosage:CarbonDioxide`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#CarbonDioxide)
 - [`ontosage:CarbonMonoxide`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#CarbonMonoxide)
 - [`ontosage:ColourTemperature`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ColourTemperature)
+- [`ontosage:ElectricalCurrent`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ElectricalCurrent)
 - [`ontosage:ElectricalEnergy`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ElectricalEnergy)
+- [`ontosage:ElectricalFrequency`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ElectricalFrequency)
 - [`ontosage:ElectricalPower`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ElectricalPower)
 - [`ontosage:EventCount`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#EventCount)
 - [`ontosage:Formaldehyde`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#Formaldehyde)
@@ -44,11 +46,13 @@ Decimal places a reading of this quantity is meaningfully reported to. A fallbac
 - [`ontosage:OxygenFraction`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#OxygenFraction)
 - [`ontosage:Ozone`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#Ozone)
 - [`ontosage:ParticulateMatter`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#ParticulateMatter)
+- [`ontosage:PowerFactor`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#PowerFactor)
 - [`ontosage:Rainfall`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#Rainfall)
 - [`ontosage:RelativeHumidity`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#RelativeHumidity)
 - [`ontosage:SoilMoisture`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#SoilMoisture)
 - [`ontosage:SolarIrradiance`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#SolarIrradiance)
 - [`ontosage:SoundPressureLevel`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#SoundPressureLevel)
+- [`ontosage:SupplyVoltage`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#SupplyVoltage)
 - [`ontosage:VibrationVelocity`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#VibrationVelocity)
 - [`ontosage:VolatileOrganicCompounds`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#VolatileOrganicCompounds)
 - [`ontosage:WaterFlow`]({{ '/ontology/vocabulary/measurands/' | relative_url }}#WaterFlow)

@@ -22,9 +22,9 @@ A published, visitor-facing arrangement over a space: admission times, entrance,
 
 ## Lay terms
 
-Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (29)
+Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (38)
 
-`attending`, `check in`, `check-in`, `companion`, `doors open`, `event has moved`, `event moved`, `event room changed`, `event room has changed`, `event venue`, `events are due`, `events due`, `events today`, `has the venue changed`, `open day`, `open days`, `public lecture`, `public lectures`, `public talk`, `public talks`, `registration`, `seminar`, `showcase`, `support person`, `ticket`, `today's events`, `upcoming events`, `what time should i arrive`, `which entrance`
+`attending`, `check in`, `check-in`, `companion`, `doors open`, `event has moved`, `event moved`, `event room changed`, `event room has changed`, `event venue`, `events are due`, `events are on`, `events coming up`, `events due`, `events happening`, `events next week`, `events on in`, `events on this week`, `events scheduled`, `events taking place`, `events this week`, `events today`, `has the venue changed`, `open day`, `open days`, `public lecture`, `public lectures`, `public talk`, `public talks`, `registration`, `seminar`, `showcase`, `support person`, `ticket`, `today's events`, `upcoming events`, `what time should i arrive`, `which entrance`
 
 ## Class hierarchy
 
@@ -90,7 +90,16 @@ ontosage:PublicEvent a owl:Class ;
         "event room has changed",
         "event venue",
         "events are due",
+        "events are on",
+        "events coming up",
         "events due",
+        "events happening",
+        "events next week",
+        "events on in",
+        "events on this week",
+        "events scheduled",
+        "events taking place",
+        "events this week",
         "events today",
         "has the venue changed",
         "open day",

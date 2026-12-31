@@ -22,9 +22,9 @@ A physical fire precaution — detection, alarm, suppression, a fire door, a com
 
 ## Lay terms
 
-Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (26)
+Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (30)
 
-`compartmentation`, `detection asset`, `detection assets`, `detection system`, `detection systems`, `emergency lighting`, `escape route`, `escape routes`, `extinguisher`, `extinguishers`, `fire alarm`, `fire compartment`, `fire detection`, `fire door`, `fire doors`, `fire precaution`, `fire precautions`, `fire safety asset`, `fire stopping`, `means of escape`, `smoke detection`, `smoke detector`, `smoke detectors`, `sprinkler`, `sprinklers`, `suppression`
+`compartmentation`, `detection asset`, `detection assets`, `detection system`, `detection systems`, `emergency lighting`, `escape route`, `escape routes`, `evacuation drill`, `evacuation drills`, `extinguisher`, `extinguishers`, `fire alarm`, `fire compartment`, `fire detection`, `fire door`, `fire doors`, `fire drill`, `fire drills`, `fire precaution`, `fire precautions`, `fire safety asset`, `fire stopping`, `means of escape`, `smoke detection`, `smoke detector`, `smoke detectors`, `sprinkler`, `sprinklers`, `suppression`
 
 ## Class hierarchy
 
@@ -69,6 +69,8 @@ ontosage:FireSafetyAsset a owl:Class ;
         "emergency lighting",
         "escape route",
         "escape routes",
+        "evacuation drill",
+        "evacuation drills",
         "extinguisher",
         "extinguishers",
         "fire alarm",
@@ -76,6 +78,8 @@ ontosage:FireSafetyAsset a owl:Class ;
         "fire detection",
         "fire door",
         "fire doors",
+        "fire drill",
+        "fire drills",
         "fire precaution",
         "fire precautions",
         "fire safety asset",

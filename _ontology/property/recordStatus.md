@@ -33,6 +33,7 @@ Lifecycle state: open | assigned | done | cancelled | detected | resolved.
 | [`booking`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#booking) | `status` | `xsd:string` |
 | [`circulation_time`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#circulation_time) | `status` | `xsd:string` |
 | [`cleaning_task`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#cleaning_task) | `status` | `xsd:string` |
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `status` | `xsd:string` |
 | [`continuity_provision`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#continuity_provision) | `status` | `xsd:string` |
 | [`contract`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#contract) | `status` | `xsd:string` |
 | [`coordination_function`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#coordination_function) | `status` | `xsd:string` |
@@ -50,6 +51,7 @@ Lifecycle state: open | assigned | done | cancelled | detected | resolved.
 | [`permit_to_work`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#permit_to_work) | `status` | `xsd:string` |
 | [`public_event`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#public_event) | `status` | `xsd:string` |
 | [`risk_assessment`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#risk_assessment) | `status` | `xsd:string` |
+| [`saving_measure`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#saving_measure) | `status` | `xsd:string` |
 | [`service_schedule`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#service_schedule) | `status` | `xsd:string` |
 | [`stakeholder_group`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#stakeholder_group) | `status` | `xsd:string` |
 | [`stock_item`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#stock_item) | `status` | `xsd:string` |

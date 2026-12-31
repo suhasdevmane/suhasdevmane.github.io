@@ -59,29 +59,29 @@ it shows which relationships a working OntoSage building actually relies on. A r
 a count of zero is still understood by OntoSage where a query below accepts it.
 
 <!-- BEGIN GENERATED: usage -->
-Counted by `_tools/gen_ontology_reference.py` over the 71 building TTL files of `bldg1` (Brick and schema files excluded; only triples whose subject is a building entity are counted).
+Counted by `_tools/gen_ontology_reference.py` over the 76 building TTL files of `bldg1` (Brick and schema files excluded; only triples whose subject is a building entity are counted).
 
 | Group | Relationship | Triples | Files |
 |---|---|---|---|
-| Composition and location | [`brick:hasLocation`](https://ontology.brickschema.org/1.4/#brick:hasLocation) | 3422 | 34 |
+| Composition and location | [`brick:hasLocation`](https://ontology.brickschema.org/1.4/#brick:hasLocation) | 3423 | 35 |
 | Composition and location | [`brick:isLocationOf`](https://ontology.brickschema.org/1.4/#brick:isLocationOf) | 0 | 0 |
 | Composition and location | [`brick:hasPart`](https://ontology.brickschema.org/1.4/#brick:hasPart) | 638 | 5 |
 | Composition and location | [`brick:isPartOf`](https://ontology.brickschema.org/1.4/#brick:isPartOf) | 565 | 7 |
 | Points and equipment | [`brick:hasPoint`](https://ontology.brickschema.org/1.4/#brick:hasPoint) | 533 | 3 |
-| Points and equipment | [`brick:isPointOf`](https://ontology.brickschema.org/1.4/#brick:isPointOf) | 66 | 5 |
+| Points and equipment | [`brick:isPointOf`](https://ontology.brickschema.org/1.4/#brick:isPointOf) | 79 | 7 |
 | Points and equipment | [`brick:feeds`](https://ontology.brickschema.org/1.4/#brick:feeds) | 39 | 1 |
 | Points and equipment | [`brick:isFedBy`](https://ontology.brickschema.org/1.4/#brick:isFedBy) | 0 | 0 |
 | Points and equipment | [`brick:controls`](https://ontology.brickschema.org/1.4/#brick:controls) | 1 | 1 |
 | Points and equipment | [`brick:measures`](https://ontology.brickschema.org/1.4/#brick:measures) | 0 | 0 |
 | Points and equipment | [`brick:isAssociatedWith`](https://ontology.brickschema.org/1.4/#brick:isAssociatedWith) | 5 | 1 |
 | Points and equipment | [`brick:hasUnit`](https://ontology.brickschema.org/1.4/#brick:hasUnit) | 65 | 3 |
-| Points and equipment | [`qudt:hasUnit`](http://qudt.org/schema/qudt/hasUnit) | 49 | 4 |
-| Timeseries linkage | [`ref:hasExternalReference`](https://ontology.brickschema.org/1.4/#ref:hasExternalReference) | 3508 | 34 |
+| Points and equipment | [`qudt:hasUnit`](http://qudt.org/schema/qudt/hasUnit) | 62 | 6 |
+| Timeseries linkage | [`ref:hasExternalReference`](https://ontology.brickschema.org/1.4/#ref:hasExternalReference) | 3521 | 36 |
 | Timeseries linkage | `ashrae:hasExternalReference` | 1257 | 4 |
 | Timeseries linkage | [`brick:hasExternalReference`](https://ontology.brickschema.org/1.4/#brick:hasExternalReference) | 1 | 1 |
-| Timeseries linkage | [`ref:hasTimeseriesId`](https://ontology.brickschema.org/1.4/#ref:hasTimeseriesId) | 3564 | 36 |
+| Timeseries linkage | [`ref:hasTimeseriesId`](https://ontology.brickschema.org/1.4/#ref:hasTimeseriesId) | 3577 | 38 |
 | Timeseries linkage | [`brick:hasTimeseriesId`](https://ontology.brickschema.org/1.4/#brick:hasTimeseriesId) | 0 | 0 |
-| Timeseries linkage | [`ref:storedAt`](https://ontology.brickschema.org/1.4/#ref:storedAt) | 3564 | 36 |
+| Timeseries linkage | [`ref:storedAt`](https://ontology.brickschema.org/1.4/#ref:storedAt) | 3577 | 38 |
 | OntoSage | [`ontosage:aboutEquipment`]({{ '/ontology/property/aboutEquipment/' | relative_url }}) | 952 | 3 |
 | OntoSage | [`ontosage:aboutSpace`]({{ '/ontology/property/aboutSpace/' | relative_url }}) | 934 | 2 |
 | OntoSage | [`ontosage:appliesTo`]({{ '/ontology/property/appliesTo/' | relative_url }}) | 18 | 3 |
@@ -92,9 +92,9 @@ Counted by `_tools/gen_ontology_reference.py` over the 71 building TTL files of 
 | OntoSage | [`ontosage:meterServes`]({{ '/ontology/property/meterServes/' | relative_url }}) | 34 | 1 |
 | OntoSage | [`ontosage:relatedTopic`]({{ '/ontology/property/relatedTopic/' | relative_url }}) | 1 | 1 |
 | OntoSage | [`ontosage:servesFloor`]({{ '/ontology/property/servesFloor/' | relative_url }}) | 12 | 1 |
-| OntoSage | [`ontosage:statusOf`]({{ '/ontology/property/statusOf/' | relative_url }}) | 34 | 2 |
+| OntoSage | [`ontosage:statusOf`]({{ '/ontology/property/statusOf/' | relative_url }}) | 50 | 3 |
 | OntoSage | [`ontosage:supersedes`]({{ '/ontology/property/supersedes/' | relative_url }}) | 3 | 1 |
-| Lay terms | [`ontosage:layTerms`]({{ '/ontology/property/layTerms/' | relative_url }}) | 121 | 9 |
+| Lay terms | [`ontosage:layTerms`]({{ '/ontology/property/layTerms/' | relative_url }}) | 120 | 9 |
 | Lay terms | [`hbco:layTerm`]({{ '/ontology/property/layTerm/' | relative_url }}) | 0 | 0 |
 
 23 of the 35 OntoSage object properties are not used in this building's TTL files. Some are written at run time (record document lifting writes the record links), some are used only in the shared ontology files, and some belong to features this building does not use: [`hbco:componentOf`]({{ '/ontology/property/componentOf/' | relative_url }}), [`hbco:mapsToBrickClass`]({{ '/ontology/property/mapsToBrickClass/' | relative_url }}), [`ontosage:aboutPoint`]({{ '/ontology/property/aboutPoint/' | relative_url }}), [`ontosage:amenityStatus`]({{ '/ontology/property/amenityStatus/' | relative_url }}), [`ontosage:answeredBy`]({{ '/ontology/property/answeredBy/' | relative_url }}), [`ontosage:appliesToArea`]({{ '/ontology/property/appliesToArea/' | relative_url }}), [`ontosage:asksAbout`]({{ '/ontology/property/asksAbout/' | relative_url }}), [`ontosage:concernsIssue`]({{ '/ontology/property/concernsIssue/' | relative_url }}), [`ontosage:coversAsset`]({{ '/ontology/property/coversAsset/' | relative_url }}), [`ontosage:environmentalBoundary`]({{ '/ontology/property/environmentalBoundary/' | relative_url }}), [`ontosage:groundedIn`]({{ '/ontology/property/groundedIn/' | relative_url }}), [`ontosage:hasConfigurationPeriod`]({{ '/ontology/property/hasConfigurationPeriod/' | relative_url }}), [`ontosage:locatedInSpace`]({{ '/ontology/property/locatedInSpace/' | relative_url }}), [`ontosage:measuresQuantityKind`]({{ '/ontology/property/measuresQuantityKind/' | relative_url }}), [`ontosage:onFloorEntity`]({{ '/ontology/property/onFloorEntity/' | relative_url }}), [`ontosage:periodLocation`]({{ '/ontology/property/periodLocation/' | relative_url }}), [`ontosage:reportedByRole`]({{ '/ontology/property/reportedByRole/' | relative_url }}), [`ontosage:routeFromSpace`]({{ '/ontology/property/routeFromSpace/' | relative_url }}), [`ontosage:routeToSpace`]({{ '/ontology/property/routeToSpace/' | relative_url }}), [`ontosage:servedByPoint`]({{ '/ontology/property/servedByPoint/' | relative_url }}), [`ontosage:servesAreaSpace`]({{ '/ontology/property/servesAreaSpace/' | relative_url }}), [`ontosage:servesSpace`]({{ '/ontology/property/servesSpace/' | relative_url }}), [`ontosage:serviceStatus`]({{ '/ontology/property/serviceStatus/' | relative_url }}).

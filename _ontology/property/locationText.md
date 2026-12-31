@@ -34,6 +34,7 @@ Free-text location for an amenity, as a person would describe it.
 | [`booking`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#booking) | `room` | `xsd:string` |
 | [`cleaning_task`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#cleaning_task) | `area` | `xsd:string` |
 | [`competency`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#competency) | `area` | `xsd:string` |
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `location` | `xsd:string` |
 | [`department`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#department) | `based_at` | `xsd:string` |
 | [`door_hardware`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#door_hardware) | `location` | `xsd:string` |
 | [`evacuation_provision`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#evacuation_provision) | `location` | `xsd:string` |

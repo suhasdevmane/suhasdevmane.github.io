@@ -20,11 +20,12 @@ Abstract supertype for a standing record a building keeps about itself: a regist
 
 Superclasses: none (a root class).
 
-Direct subclasses (22; 22 descendants in all):
+Direct subclasses (24; 24 descendants in all):
 
 - [`ontosage:AccessibleRoute`]({{ '/ontology/class/AccessibleRoute/' | relative_url }}) Accessible route
 - [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) Asset engineering profile
 - [`ontosage:AVReadiness`]({{ '/ontology/class/AVReadiness/' | relative_url }}) Teaching AV readiness
+- [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) Building function
 - [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }}) Circulation time
 - [`ontosage:CleaningTask`]({{ '/ontology/class/CleaningTask/' | relative_url }}) Cleaning task
 - [`ontosage:ContinuityProvision`]({{ '/ontology/class/ContinuityProvision/' | relative_url }}) Service continuity provision
@@ -39,6 +40,7 @@ Direct subclasses (22; 22 descendants in all):
 - [`ontosage:HazardControl`]({{ '/ontology/class/HazardControl/' | relative_url }}) Hazard control
 - [`ontosage:OperatingRegime`]({{ '/ontology/class/OperatingRegime/' | relative_url }}) Operating regime
 - [`ontosage:PatrolCheckpoint`]({{ '/ontology/class/PatrolCheckpoint/' | relative_url }}) Patrol checkpoint
+- [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) Saving measure
 - [`ontosage:StakeholderGroup`]({{ '/ontology/class/StakeholderGroup/' | relative_url }}) Stakeholder group
 - [`ontosage:StockItem`]({{ '/ontology/class/StockItem/' | relative_url }}) Stock item
 - [`ontosage:SustainabilityTarget`]({{ '/ontology/class/SustainabilityTarget/' | relative_url }}) Sustainability target

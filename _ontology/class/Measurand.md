@@ -37,7 +37,7 @@ Properties whose `rdfs:domain` is this class or one of its superclasses.
 
 ## Members
 
-The schema declares 30 measurands: see [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }}).
+The schema declares 34 measurands: see [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }}).
 
 ## Turtle
 

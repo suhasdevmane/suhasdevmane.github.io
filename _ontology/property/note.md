@@ -29,9 +29,7 @@ Any extra free-text detail (features, caveats, opening notes).
 
 | Record type | Column | Datatype |
 |---|---|---|
-| [`competency`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#competency) | `valid_for_months` | `xsd:string` |
 | [`condition_survey`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#condition_survey) | `note` | `xsd:string` |
-| [`handover`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#handover) | `document_kind` | `xsd:string` |
 
 ## Turtle
 

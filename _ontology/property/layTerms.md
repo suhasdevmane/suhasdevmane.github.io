@@ -33,7 +33,7 @@ Comma-separated plain-language phrasings a stakeholder might use, INCLUDING full
 
 ## Used in the schema
 
-63 schema term(s) carry this property:
+65 schema term(s) carry this property:
 
 - [`ontosage:AccessEvent`]({{ '/ontology/class/AccessEvent/' | relative_url }})
 - [`ontosage:AccessibilityFeature`]({{ '/ontology/class/AccessibilityFeature/' | relative_url }})
@@ -48,6 +48,7 @@ Comma-separated plain-language phrasings a stakeholder might use, INCLUDING full
 - [`ontosage:AVReadiness`]({{ '/ontology/class/AVReadiness/' | relative_url }})
 - [`ontosage:BikeStorage`]({{ '/ontology/class/BikeStorage/' | relative_url }})
 - [`ontosage:Booking`]({{ '/ontology/class/Booking/' | relative_url }})
+- [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }})
 - [`ontosage:Cafe`]({{ '/ontology/class/Cafe/' | relative_url }})
 - [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }})
 - [`ontosage:CleaningTask`]({{ '/ontology/class/CleaningTask/' | relative_url }})
@@ -82,6 +83,7 @@ Comma-separated plain-language phrasings a stakeholder might use, INCLUDING full
 - [`ontosage:PrinterPoint`]({{ '/ontology/class/PrinterPoint/' | relative_url }})
 - [`ontosage:PublicEvent`]({{ '/ontology/class/PublicEvent/' | relative_url }})
 - [`ontosage:RiskAssessment`]({{ '/ontology/class/RiskAssessment/' | relative_url }})
+- [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }})
 - [`ontosage:ServiceSchedule`]({{ '/ontology/class/ServiceSchedule/' | relative_url }})
 - [`ontosage:ShowerFacility`]({{ '/ontology/class/ShowerFacility/' | relative_url }})
 - [`ontosage:StakeholderGroup`]({{ '/ontology/class/StakeholderGroup/' | relative_url }})

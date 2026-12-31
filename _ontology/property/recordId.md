@@ -31,9 +31,11 @@ The identifier this record carries in its own system of record (PTW-2026-0412, a
 | [`asset_engineering`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#asset_engineering) | `code` | `xsd:string` |
 | [`av_readiness`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#av_readiness) | `component` | `xsd:string` |
 | [`booking`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#booking) | `reference` | `xsd:string` |
+| [`building_function`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#building_function) | `code` | `xsd:string` |
 | [`circulation_time`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#circulation_time) | `code` | `xsd:string` |
 | [`cleaning_task`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#cleaning_task) | `task` | `xsd:string` |
 | [`competency`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#competency) | `reference` | `xsd:string` |
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `ref` | `xsd:string` |
 | [`condition_survey`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#condition_survey) | `reference` | `xsd:string` |
 | [`continuity_provision`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#continuity_provision) | `provision` | `xsd:string` |
 | [`contract`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#contract) | `reference` | `xsd:string` |
@@ -52,6 +54,7 @@ The identifier this record carries in its own system of record (PTW-2026-0412, a
 | [`permit_to_work`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#permit_to_work) | `permit` | `xsd:string` |
 | [`public_event`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#public_event) | `event` | `xsd:string` |
 | [`risk_assessment`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#risk_assessment) | `reference` | `xsd:string` |
+| [`saving_measure`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#saving_measure) | `code` | `xsd:string` |
 | [`service_schedule`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#service_schedule) | `code` | `xsd:string` |
 | [`stakeholder_group`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#stakeholder_group) | `code` | `xsd:string` |
 | [`stock_item`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#stock_item) | `code` | `xsd:string` |

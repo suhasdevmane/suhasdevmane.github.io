@@ -23,7 +23,7 @@ The physical quantity a sensor class measures, stated by OntoSage rather than in
 
 ## Used in the schema
 
-63 schema term(s) carry this property:
+67 schema term(s) carry this property:
 
 - [`brick:Access_Reader`](https://ontology.brickschema.org/1.4/#brick:Access_Reader)
 - [`brick:Active_Power_Sensor`](https://ontology.brickschema.org/1.4/#brick:Active_Power_Sensor)
@@ -36,6 +36,7 @@ The physical quantity a sensor class measures, stated by OntoSage rather than in
 - [`brick:CO_Level_Sensor`](https://ontology.brickschema.org/1.4/#brick:CO_Level_Sensor)
 - [`brick:CO_Sensor`](https://ontology.brickschema.org/1.4/#brick:CO_Sensor)
 - [`brick:Contact_Sensor`](https://ontology.brickschema.org/1.4/#brick:Contact_Sensor)
+- [`brick:Current_Sensor`](https://ontology.brickschema.org/1.4/#brick:Current_Sensor)
 - [`brick:Damper_Position_Sensor`](https://ontology.brickschema.org/1.4/#brick:Damper_Position_Sensor)
 - [`brick:Electric_Power_Sensor`](https://ontology.brickschema.org/1.4/#brick:Electric_Power_Sensor)
 - [`brick:Electrical_Energy_Sensor`](https://ontology.brickschema.org/1.4/#brick:Electrical_Energy_Sensor)
@@ -44,6 +45,7 @@ The physical quantity a sensor class measures, stated by OntoSage rather than in
 - [`brick:Entering_Water_Temperature_Sensor`](https://ontology.brickschema.org/1.4/#brick:Entering_Water_Temperature_Sensor)
 - [`brick:Flow_Sensor`](https://ontology.brickschema.org/1.4/#brick:Flow_Sensor)
 - [`brick:Formaldehyde_Level_Sensor`](https://ontology.brickschema.org/1.4/#brick:Formaldehyde_Level_Sensor)
+- [`brick:Frequency_Sensor`](https://ontology.brickschema.org/1.4/#brick:Frequency_Sensor)
 - [`brick:Hot_Water_Supply_Temperature_Sensor`](https://ontology.brickschema.org/1.4/#brick:Hot_Water_Supply_Temperature_Sensor)
 - [`brick:Humidity_Sensor`](https://ontology.brickschema.org/1.4/#brick:Humidity_Sensor)
 - [`brick:Illuminance_Sensor`](https://ontology.brickschema.org/1.4/#brick:Illuminance_Sensor)
@@ -68,6 +70,7 @@ The physical quantity a sensor class measures, stated by OntoSage rather than in
 - [`brick:PM2.5_Level_Sensor`](https://ontology.brickschema.org/1.4/#brick:PM2.5_Level_Sensor)
 - [`brick:PM2.5_Sensor`](https://ontology.brickschema.org/1.4/#brick:PM2.5_Sensor)
 - [`brick:Position_Sensor`](https://ontology.brickschema.org/1.4/#brick:Position_Sensor)
+- [`brick:Power_Factor_Sensor`](https://ontology.brickschema.org/1.4/#brick:Power_Factor_Sensor)
 - [`brick:Power_Sensor`](https://ontology.brickschema.org/1.4/#brick:Power_Sensor)
 - [`brick:Relative_Humidity_Sensor`](https://ontology.brickschema.org/1.4/#brick:Relative_Humidity_Sensor)
 - [`brick:Smoke_Detector`](https://ontology.brickschema.org/1.4/#brick:Smoke_Detector)
@@ -79,6 +82,7 @@ The physical quantity a sensor class measures, stated by OntoSage rather than in
 - [`brick:Valve_Position_Sensor`](https://ontology.brickschema.org/1.4/#brick:Valve_Position_Sensor)
 - [`brick:Vibration_Sensor`](https://ontology.brickschema.org/1.4/#brick:Vibration_Sensor)
 - [`brick:Vibration_Sensor_Equipment`](https://ontology.brickschema.org/1.4/#brick:Vibration_Sensor_Equipment)
+- [`brick:Voltage_Sensor`](https://ontology.brickschema.org/1.4/#brick:Voltage_Sensor)
 - [`brick:Water_Flow_Sensor`](https://ontology.brickschema.org/1.4/#brick:Water_Flow_Sensor)
 - [`brick:Water_Level_Sensor`](https://ontology.brickschema.org/1.4/#brick:Water_Level_Sensor)
 - [`brick:Water_Meter`](https://ontology.brickschema.org/1.4/#brick:Water_Meter)

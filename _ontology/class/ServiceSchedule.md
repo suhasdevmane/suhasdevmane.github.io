@@ -18,9 +18,9 @@ A planned recurring operation on a space: cleaning, waste collection, planned ma
 
 ## Lay terms
 
-Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (48)
+Plain-language phrases declared on this term with `ontosage:layTerms`. A question that contains one of them can be matched to this term. (53)
 
-`ahu filters`, `air filters`, `due for service`, `filter change`, `filter changes`, `filter cleaning`, `filter maintenance`, `filter replacement`, `filters changed`, `filters cleaned`, `filters maintained`, `how often are filters`, `how often are the filters`, `how often are they maintained`, `how often are they serviced`, `how often is it maintained`, `how often is it serviced`, `last completed`, `maintenance due`, `maintenance frequency`, `maintenance interval`, `maintenance is overdue`, `maintenance is planned`, `maintenance is scheduled`, `maintenance overdue`, `maintenance planned`, `maintenance schedule`, `maintenance scheduled`, `maintenance task scheduled`, `maintenance tasks scheduled`, `next due`, `overdue for maintenance`, `overdue for service`, `overdue for servicing`, `overdue maintenance`, `planned maintenance`, `planned preventive maintenance`, `ppm`, `scheduled maintenance`, `scheduled service`, `service frequency`, `service interval`, `service schedule`, `service schedules`, `servicing frequency`, `servicing interval`, `servicing schedule`, `when is it next serviced`
+`ahu filters`, `air filters`, `due for its next service`, `due for service`, `filter change`, `filter changes`, `filter cleaning`, `filter maintenance`, `filter replacement`, `filters changed`, `filters cleaned`, `filters maintained`, `how often are filters`, `how often are the filters`, `how often are they maintained`, `how often are they serviced`, `how often is it maintained`, `how often is it serviced`, `last completed`, `maintenance due`, `maintenance frequency`, `maintenance interval`, `maintenance is overdue`, `maintenance is planned`, `maintenance is scheduled`, `maintenance overdue`, `maintenance planned`, `maintenance schedule`, `maintenance scheduled`, `maintenance task scheduled`, `maintenance tasks scheduled`, `next due`, `next service`, `next service due`, `overdue for maintenance`, `overdue for service`, `overdue for servicing`, `overdue maintenance`, `planned maintenance`, `planned preventive maintenance`, `ppm`, `scheduled maintenance`, `scheduled service`, `service due`, `service frequency`, `service interval`, `service is due`, `service schedule`, `service schedules`, `servicing frequency`, `servicing interval`, `servicing schedule`, `when is it next serviced`
 
 ## Class hierarchy
 
@@ -71,6 +71,7 @@ ontosage:ServiceSchedule a owl:Class ;
     rdfs:label "Planned service schedule entry"@en ;
     ontosage:layTerms "ahu filters",
         "air filters",
+        "due for its next service",
         "due for service",
         "filter change",
         "filter changes",
@@ -100,6 +101,8 @@ ontosage:ServiceSchedule a owl:Class ;
         "maintenance task scheduled",
         "maintenance tasks scheduled",
         "next due",
+        "next service",
+        "next service due",
         "overdue for maintenance",
         "overdue for service",
         "overdue for servicing",
@@ -109,8 +112,10 @@ ontosage:ServiceSchedule a owl:Class ;
         "ppm",
         "scheduled maintenance",
         "scheduled service",
+        "service due",
         "service frequency",
         "service interval",
+        "service is due",
         "service schedule",
         "service schedules",
         "servicing frequency",

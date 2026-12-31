@@ -6,7 +6,7 @@ permalink: /ontology/vocabulary/record-document-mappings/
 
 [Ontology Browser]({{ '/docs/ontology-browser/' | relative_url }}) › [Vocabularies]({{ '/docs/ontology-browser/' | relative_url }}#vocabularies) › Record document mappings
 
-A record document is a Markdown file in a building's `documents/` folder with YAML front matter that names a `record_type`. The mapping for that record type, shipped with the ontology in [`ontology/record_documents/`](https://github.com/suhasdevmane/OntoSage/tree/main/ontology/record_documents), says which class each table row becomes and which predicate each column becomes. There are 38 mappings. See [Ontology Relationships]({{ '/docs/ontology-relationships/' | relative_url }}#records-and-record-documents) for how lifting works.
+A record document is a Markdown file in a building's `documents/` folder with YAML front matter that names a `record_type`. The mapping for that record type, shipped with the ontology in [`ontology/record_documents/`](https://github.com/suhasdevmane/OntoSage/tree/main/ontology/record_documents), says which class each table row becomes and which predicate each column becomes. There are 41 mappings. See [Ontology Relationships]({{ '/docs/ontology-relationships/' | relative_url }}#records-and-record-documents) for how lifting works.
 
 | Record type | Class | IRI template |
 |---|---|---|
@@ -16,9 +16,11 @@ A record document is a Markdown file in a building's `documents/` folder with YA
 | [`asset_engineering`](#asset_engineering) | [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) | `assetprofile/{code}` |
 | [`av_readiness`](#av_readiness) | [`ontosage:AVReadiness`]({{ '/ontology/class/AVReadiness/' | relative_url }}) | `av/{component}` |
 | [`booking`](#booking) | [`ontosage:Booking`]({{ '/ontology/class/Booking/' | relative_url }}) | `booking/{reference}` |
+| [`building_function`](#building_function) | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `function/{code}` |
 | [`circulation_time`](#circulation_time) | [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }}) | `circulation/{code}` |
 | [`cleaning_task`](#cleaning_task) | [`ontosage:CleaningTask`]({{ '/ontology/class/CleaningTask/' | relative_url }}) | `cleaning/{task}` |
 | [`competency`](#competency) | [`ontosage:CompetencyRecord`]({{ '/ontology/class/CompetencyRecord/' | relative_url }}) | `competency/{reference}` |
+| [`compliance_check`](#compliance_check) | [`ontosage:ComplianceCheck`]({{ '/ontology/class/ComplianceCheck/' | relative_url }}) | `compliancecheck/{ref}` |
 | [`condition_survey`](#condition_survey) | [`ontosage:ConditionSurvey`]({{ '/ontology/class/ConditionSurvey/' | relative_url }}) | `survey/{reference}` |
 | [`continuity_provision`](#continuity_provision) | [`ontosage:ContinuityProvision`]({{ '/ontology/class/ContinuityProvision/' | relative_url }}) | `continuity/{provision}` |
 | [`contract`](#contract) | [`ontosage:Contract`]({{ '/ontology/class/Contract/' | relative_url }}) | `contract/{reference}` |
@@ -37,6 +39,7 @@ A record document is a Markdown file in a building's `documents/` folder with YA
 | [`permit_to_work`](#permit_to_work) | [`ontosage:Permit`]({{ '/ontology/class/Permit/' | relative_url }}) | `permit/{permit}` |
 | [`public_event`](#public_event) | [`ontosage:PublicEvent`]({{ '/ontology/class/PublicEvent/' | relative_url }}) | `event/{event}` |
 | [`risk_assessment`](#risk_assessment) | [`ontosage:RiskAssessment`]({{ '/ontology/class/RiskAssessment/' | relative_url }}) | `risk/{reference}` |
+| [`saving_measure`](#saving_measure) | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `saving/{code}` |
 | [`service_schedule`](#service_schedule) | [`ontosage:ServiceSchedule`]({{ '/ontology/class/ServiceSchedule/' | relative_url }}) | `service/{code}` |
 | [`stakeholder_group`](#stakeholder_group) | [`ontosage:StakeholderGroup`]({{ '/ontology/class/StakeholderGroup/' | relative_url }}) | `stakeholder/{code}` |
 | [`stock_item`](#stock_item) | [`ontosage:StockItem`]({{ '/ontology/class/StockItem/' | relative_url }}) | `stock/{code}` |
@@ -183,6 +186,26 @@ Class [`ontosage:Booking`]({{ '/ontology/class/Booking/' | relative_url }}); IRI
 | `expected_attendees` | [`ontosage:expectedAttendees`]({{ '/ontology/property/expectedAttendees/' | relative_url }}) | `xsd:integer` |  |  |  |
 | `status` | [`ontosage:recordStatus`]({{ '/ontology/property/recordStatus/' | relative_url }}) | `xsd:string` | yes |  | confirmed: Confirmed, Booked, Approved; provisional: Provisional, Tentative, Held; cancelled: Cancelled, Withdrawn |
 
+## building\_function {#building_function}
+
+Class [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}); IRI template `function/{code}`; label column `function`. Mapping file: [`ontology/record_documents/building_function.yaml`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/record_documents/building_function.yaml).
+
+| Column | Predicate | Datatype | Required | Links to | Values |
+|---|---|---|---|---|---|
+| `code` | [`ontosage:recordId`]({{ '/ontology/property/recordId/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `function` | `rdfs:label` | `xsd:string` | yes |  |  |
+| `system` | [`ontosage:functionSystem`]({{ '/ontology/property/functionSystem/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `in_place` | [`ontosage:functionInPlace`]({{ '/ontology/property/functionInPlace/' | relative_url }}) | `xsd:string` | yes |  | yes: Yes, In place, Fitted; partly: Partly, Some areas, In part; no: No, Not fitted, None, Not in place |
+| `how_it_works` | [`ontosage:howItWorks`]({{ '/ontology/property/howItWorks/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `acts` | [`ontosage:functionActs`]({{ '/ontology/property/functionActs/' | relative_url }}) | `xsd:string` |  |  | by itself: By itself, Automatic, Automatically; on a schedule: On a schedule, Scheduled, Timed; by a person: By a person, Manual, By hand, On request |
+| `acts_when` | [`ontosage:functionActsWhen`]({{ '/ontology/property/functionActsWhen/' | relative_url }}) | `xsd:string` |  |  |  |
+| `controlled_by` | [`ontosage:functionControlledBy`]({{ '/ontology/property/functionControlledBy/' | relative_url }}) | `xsd:string` |  |  |  |
+| `limit` | [`ontosage:functionLimit`]({{ '/ontology/property/functionLimit/' | relative_url }}) | `xsd:string` |  |  |  |
+| `asked_as` | [`ontosage:functionAskedAs`]({{ '/ontology/property/functionAskedAs/' | relative_url }}) | `xsd:string` |  |  |  |
+| `reference` | [`ontosage:functionReference`]({{ '/ontology/property/functionReference/' | relative_url }}) | `xsd:string` |  |  |  |
+| `owner` | [`ontosage:recordOwner`]({{ '/ontology/property/recordOwner/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `note` | `rdfs:comment` | `xsd:string` |  |  |  |
+
 ## circulation\_time {#circulation_time}
 
 Class [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }}); IRI template `circulation/{code}`; label column `route`. Mapping file: [`ontology/record_documents/circulation_time.yaml`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/record_documents/circulation_time.yaml).
@@ -230,9 +253,24 @@ Class [`ontosage:CompetencyRecord`]({{ '/ontology/class/CompetencyRecord/' | rel
 | `area` | [`ontosage:locationText`]({{ '/ontology/property/locationText/' | relative_url }}) | `xsd:string` | yes | `located_in` |  |
 | `requirement` | [`ontosage:coveredScope`]({{ '/ontology/property/coveredScope/' | relative_url }}) | `xsd:string` | yes |  |  |
 | `applies_to_role` | [`ontosage:appliesToRole`]({{ '/ontology/property/appliesToRole/' | relative_url }}) | `xsd:string` | yes |  |  |
-| `valid_for_months` | [`ontosage:note`]({{ '/ontology/property/note/' | relative_url }}) | `xsd:string` |  |  |  |
+| `valid_for_months` | [`ontosage:validForMonths`]({{ '/ontology/property/validForMonths/' | relative_url }}) | `xsd:integer` |  |  |  |
 | `authority` | [`ontosage:providerName`]({{ '/ontology/property/providerName/' | relative_url }}) | `xsd:string` |  |  |  |
 | `effective_from` | [`ontosage:effectiveFrom`]({{ '/ontology/property/effectiveFrom/' | relative_url }}) | `xsd:date` | yes |  |  |
+
+## compliance\_check {#compliance_check}
+
+Class [`ontosage:ComplianceCheck`]({{ '/ontology/class/ComplianceCheck/' | relative_url }}); IRI template `compliancecheck/{ref}`; label column `check`. Mapping file: [`ontology/record_documents/compliance_check.yaml`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/record_documents/compliance_check.yaml).
+
+| Column | Predicate | Datatype | Required | Links to | Values |
+|---|---|---|---|---|---|
+| `ref` | [`ontosage:recordId`]({{ '/ontology/property/recordId/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `check` | `rdfs:label` | `xsd:string` | yes |  |  |
+| `due_on` | [`ontosage:dueDate`]({{ '/ontology/property/dueDate/' | relative_url }}) | `xsd:dateTime` | yes |  |  |
+| `completed_on` | [`ontosage:completedDate`]({{ '/ontology/property/completedDate/' | relative_url }}) | `xsd:dateTime` |  |  |  |
+| `responsible_role` | [`ontosage:responsibleRole`]({{ '/ontology/property/responsibleRole/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `location` | [`ontosage:locationText`]({{ '/ontology/property/locationText/' | relative_url }}) | `xsd:string` |  | `located_in` |  |
+| `status` | [`ontosage:recordStatus`]({{ '/ontology/property/recordStatus/' | relative_url }}) | `xsd:string` | yes |  | open: Open, Due, Not done; done: Done, Completed, Passed |
+| `note` | `rdfs:comment` | `xsd:string` |  |  |  |
 
 ## condition\_survey {#condition_survey}
 
@@ -433,7 +471,7 @@ Class [`ontosage:HandoverRecord`]({{ '/ontology/class/HandoverRecord/' | relativ
 |---|---|---|---|---|---|
 | `reference` | [`ontosage:recordId`]({{ '/ontology/property/recordId/' | relative_url }}) | `xsd:string` | yes |  |  |
 | `asset` | [`ontosage:coveredScope`]({{ '/ontology/property/coveredScope/' | relative_url }}) | `xsd:string` | yes |  |  |
-| `document_kind` | [`ontosage:note`]({{ '/ontology/property/note/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `document_kind` | [`ontosage:documentKind`]({{ '/ontology/property/documentKind/' | relative_url }}) | `xsd:string` | yes |  |  |
 | `issued` | [`ontosage:effectiveFrom`]({{ '/ontology/property/effectiveFrom/' | relative_url }}) | `xsd:date` | yes |  |  |
 | `issued_by` | [`ontosage:providerName`]({{ '/ontology/property/providerName/' | relative_url }}) | `xsd:string` |  |  |  |
 | `status` | [`ontosage:recordStatus`]({{ '/ontology/property/recordStatus/' | relative_url }}) | `xsd:string` | yes |  | held: Held, On file, Received, Complete; outstanding: Outstanding, Missing, Not received, Awaited |
@@ -569,6 +607,31 @@ Class [`ontosage:RiskAssessment`]({{ '/ontology/class/RiskAssessment/' | relativ
 | `review_due` | [`ontosage:dueDate`]({{ '/ontology/property/dueDate/' | relative_url }}) | `xsd:date` | yes |  |  |
 | `assessor_role` | [`ontosage:responsibleRole`]({{ '/ontology/property/responsibleRole/' | relative_url }}) | `xsd:string` |  |  |  |
 | `status` | [`ontosage:recordStatus`]({{ '/ontology/property/recordStatus/' | relative_url }}) | `xsd:string` | yes |  | current: Current, In date, Valid; due: Due, Due for review, Review due; overdue: Overdue, Past review, Expired |
+
+## saving\_measure {#saving_measure}
+
+Class [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}); IRI template `saving/{code}`; label column `measure`. Mapping file: [`ontology/record_documents/saving_measure.yaml`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/record_documents/saving_measure.yaml).
+
+| Column | Predicate | Datatype | Required | Links to | Values |
+|---|---|---|---|---|---|
+| `code` | [`ontosage:recordId`]({{ '/ontology/property/recordId/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `measure` | `rdfs:label` | `xsd:string` | yes |  |  |
+| `system` | [`ontosage:measureSystem`]({{ '/ontology/property/measureSystem/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `area` | [`ontosage:measureArea`]({{ '/ontology/property/measureArea/' | relative_url }}) | `xsd:string` |  |  |  |
+| `saves` | [`ontosage:measureSaves`]({{ '/ontology/property/measureSaves/' | relative_url }}) | `xsd:string` | yes |  | electricity: Electricity, Power; gas: Gas, Natural gas; heat: Heat, District heat; water: Water, Mains water |
+| `status` | [`ontosage:recordStatus`]({{ '/ontology/property/recordStatus/' | relative_url }}) | `xsd:string` | yes |  | done: Done, Complete, Completed, In use; under way: Under way, In progress, Started; approved: Approved, Funded; proposed: Proposed, Idea, To be decided; rejected: Rejected, Declined, Not taken up |
+| `done_on` | [`ontosage:measureDoneOn`]({{ '/ontology/property/measureDoneOn/' | relative_url }}) | `xsd:date` |  |  |  |
+| `planned_for` | [`ontosage:measurePlannedFor`]({{ '/ontology/property/measurePlannedFor/' | relative_url }}) | `xsd:date` |  |  |  |
+| `unit` | [`ontosage:measureUnit`]({{ '/ontology/property/measureUnit/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `expected_saving_per_year` | [`ontosage:expectedSavingPerYear`]({{ '/ontology/property/expectedSavingPerYear/' | relative_url }}) | `xsd:decimal` |  |  |  |
+| `measured_saving_per_year` | [`ontosage:measuredSavingPerYear`]({{ '/ontology/property/measuredSavingPerYear/' | relative_url }}) | `xsd:decimal` |  |  |  |
+| `measured_how` | [`ontosage:savingMeasuredHow`]({{ '/ontology/property/savingMeasuredHow/' | relative_url }}) | `xsd:string` |  |  |  |
+| `cost` | [`ontosage:measureCost`]({{ '/ontology/property/measureCost/' | relative_url }}) | `xsd:decimal` |  |  |  |
+| `money_saved_per_year` | [`ontosage:moneySavedPerYear`]({{ '/ontology/property/moneySavedPerYear/' | relative_url }}) | `xsd:decimal` |  |  |  |
+| `currency` | [`ontosage:measureCurrency`]({{ '/ontology/property/measureCurrency/' | relative_url }}) | `xsd:string` |  |  |  |
+| `payback_years` | [`ontosage:paybackYears`]({{ '/ontology/property/paybackYears/' | relative_url }}) | `xsd:decimal` |  |  |  |
+| `owner` | [`ontosage:recordOwner`]({{ '/ontology/property/recordOwner/' | relative_url }}) | `xsd:string` | yes |  |  |
+| `note` | `rdfs:comment` | `xsd:string` |  |  |  |
 
 ## service\_schedule {#service_schedule}
 

@@ -25,6 +25,7 @@ The schema gives no definition for this term.
 
 | Record type | Column | Datatype |
 |---|---|---|
+| [`compliance_check`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#compliance_check) | `completed_on` | `xsd:dateTime` |
 | [`incident_record`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#incident_record) | `closed_on` | `xsd:date` |
 | [`work_order`]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}#work_order) | `completed_on` | `xsd:date` |
 

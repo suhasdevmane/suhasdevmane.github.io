@@ -37,17 +37,17 @@ individuals link back to their entries on the pages below.
 | Ontology IRI | `http://ontosage.org/ontology` |
 | Version (`owl:versionInfo`) | `2.1.0` |
 | Licence | <https://creativecommons.org/licenses/by/4.0/> |
-| Classes declared | 109 |
+| Classes declared | 111 |
 | Classes used but not declared | none |
 | Object properties | 35 |
-| Datatype properties | 316 |
+| Datatype properties | 343 |
 | Annotation properties | 2 |
-| Classes carrying lay terms | 63 (1293 lay terms) |
+| Classes carrying lay terms | 65 (1341 lay terms) |
 | Brick classes specialised | [`brick:Active_Power_Sensor`](https://ontology.brickschema.org/1.4/#brick:Active_Power_Sensor), [`brick:Collection`](https://ontology.brickschema.org/1.4/#brick:Collection), [`brick:Command`](https://ontology.brickschema.org/1.4/#brick:Command), [`brick:Equipment`](https://ontology.brickschema.org/1.4/#brick:Equipment), [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location), [`brick:Occupancy_Count_Sensor`](https://ontology.brickschema.org/1.4/#brick:Occupancy_Count_Sensor), [`brick:Sensor`](https://ontology.brickschema.org/1.4/#brick:Sensor), [`brick:System`](https://ontology.brickschema.org/1.4/#brick:System) |
 | HBCO concepts | 103 (90 atomic, 13 composite) |
-| Measurands | 30 |
+| Measurands | 34 |
 | SHACL node shapes | 3 |
-| Record document mappings | 38 |
+| Record document mappings | 41 |
 | Question intents | 10 |
 | Stakeholder roles | 9 |
 | Answer source types | 8 |
@@ -127,12 +127,12 @@ about upstream Brick classes.
 <!-- BEGIN GENERATED: sources -->
 | File | Triples published | Triples left out |
 |---|---|---|
-| [`ontology/ontosage_schema.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/ontosage_schema.ttl) | 3728 | 0 |
+| [`ontology/ontosage_schema.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/ontosage_schema.ttl) | 3927 | 0 |
 | [`ontology/hbco_core.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/hbco_core.ttl) | 1 | 0 |
 | [`ontology/hbco_mappings.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/hbco_mappings.ttl) | 1557 | 0 |
-| [`ontology/measurand_kinds.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/measurand_kinds.ttl) | 372 | 0 |
+| [`ontology/measurand_kinds.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/measurand_kinds.ttl) | 412 | 0 |
 | [`ontology/ontosage_capabilities.ttl`](https://github.com/suhasdevmane/OntoSage/blob/main/ontology/ontosage_capabilities.ttl) | 1 | 0 |
-| [`ontology/record_documents/*.yaml`](https://github.com/suhasdevmane/OntoSage/tree/main/ontology/record_documents) | 38 mappings | |
+| [`ontology/record_documents/*.yaml`](https://github.com/suhasdevmane/OntoSage/tree/main/ontology/record_documents) | 41 mappings | |
 
 No triple was left out: every subject in these files is a class, a property, a SKOS concept, a shape, a vocabulary member, or a statement about an upstream class.
 
@@ -211,6 +211,7 @@ Classes rooted in OntoSage's own namespaces:
   - [`ontosage:AccessibleRoute`]({{ '/ontology/class/AccessibleRoute/' | relative_url }}) Accessible route
   - [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) Asset engineering profile
   - [`ontosage:AVReadiness`]({{ '/ontology/class/AVReadiness/' | relative_url }}) Teaching AV readiness
+  - [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) Building function
   - [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }}) Circulation time
   - [`ontosage:CleaningTask`]({{ '/ontology/class/CleaningTask/' | relative_url }}) Cleaning task
   - [`ontosage:ContinuityProvision`]({{ '/ontology/class/ContinuityProvision/' | relative_url }}) Service continuity provision
@@ -225,6 +226,7 @@ Classes rooted in OntoSage's own namespaces:
   - [`ontosage:HazardControl`]({{ '/ontology/class/HazardControl/' | relative_url }}) Hazard control
   - [`ontosage:OperatingRegime`]({{ '/ontology/class/OperatingRegime/' | relative_url }}) Operating regime
   - [`ontosage:PatrolCheckpoint`]({{ '/ontology/class/PatrolCheckpoint/' | relative_url }}) Patrol checkpoint
+  - [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) Saving measure
   - [`ontosage:StakeholderGroup`]({{ '/ontology/class/StakeholderGroup/' | relative_url }}) Stakeholder group
   - [`ontosage:StockItem`]({{ '/ontology/class/StockItem/' | relative_url }}) Stock item
   - [`ontosage:SustainabilityTarget`]({{ '/ontology/class/SustainabilityTarget/' | relative_url }}) Sustainability target
@@ -392,6 +394,7 @@ Classes that specialise a Brick class:
 | [`ontosage:designDuty`]({{ '/ontology/property/designDuty/' | relative_url }}) | datatype | [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) | `xsd:string` | design duty |
 | [`ontosage:detectedBy`]({{ '/ontology/property/detectedBy/' | relative_url }}) | datatype | [`ontosage:AnomalyEvent`]({{ '/ontology/class/AnomalyEvent/' | relative_url }}) | `xsd:string` | detected by |
 | [`ontosage:divertedPercent`]({{ '/ontology/property/divertedPercent/' | relative_url }}) | datatype | [`ontosage:WasteReturn`]({{ '/ontology/class/WasteReturn/' | relative_url }}) | `xsd:decimal` | diverted percent |
+| [`ontosage:documentKind`]({{ '/ontology/property/documentKind/' | relative_url }}) | datatype | [`ontosage:HandoverRecord`]({{ '/ontology/class/HandoverRecord/' | relative_url }}) | `xsd:string` | document kind |
 | [`ontosage:documentRef`]({{ '/ontology/property/documentRef/' | relative_url }}) | datatype | [`ontosage:KnowledgeTopic`]({{ '/ontology/class/KnowledgeTopic/' | relative_url }}) | `xsd:string` | backing document |
 | [`ontosage:doorOperation`]({{ '/ontology/property/doorOperation/' | relative_url }}) | datatype | [`ontosage:AccessibleRoute`]({{ '/ontology/class/AccessibleRoute/' | relative_url }}) | `xsd:string` | door operation |
 | [`ontosage:doorsOpenAt`]({{ '/ontology/property/doorsOpenAt/' | relative_url }}) | datatype | [`ontosage:PublicEvent`]({{ '/ontology/class/PublicEvent/' | relative_url }}) | `xsd:string` | doors open at |
@@ -412,6 +415,7 @@ Classes that specialise a Brick class:
 | [`ontosage:expectedAttendance`]({{ '/ontology/property/expectedAttendance/' | relative_url }}) | datatype | any | `xsd:integer` | expected attendance |
 | [`ontosage:expectedAttendees`]({{ '/ontology/property/expectedAttendees/' | relative_url }}) | datatype | [`ontosage:Booking`]({{ '/ontology/class/Booking/' | relative_url }}) | `xsd:integer` | expected attendees |
 | [`ontosage:expectedMinutes`]({{ '/ontology/property/expectedMinutes/' | relative_url }}) | datatype | any | `xsd:integer` | expected minutes |
+| [`ontosage:expectedSavingPerYear`]({{ '/ontology/property/expectedSavingPerYear/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:decimal` | expected saving per year |
 | [`ontosage:externallyReportable`]({{ '/ontology/property/externallyReportable/' | relative_url }}) | datatype | [`ontosage:IncidentRecord`]({{ '/ontology/class/IncidentRecord/' | relative_url }}) | `xsd:boolean` | externally reportable |
 | [`ontosage:failStateOnPowerLoss`]({{ '/ontology/property/failStateOnPowerLoss/' | relative_url }}) | datatype | [`ontosage:DoorHardware`]({{ '/ontology/class/DoorHardware/' | relative_url }}) | `xsd:string` | fail state on power loss |
 | [`ontosage:faultState`]({{ '/ontology/property/faultState/' | relative_url }}) | datatype | any | `xsd:string` | fault state |
@@ -419,8 +423,18 @@ Classes that specialise a Brick class:
 | [`ontosage:financialPeriod`]({{ '/ontology/property/financialPeriod/' | relative_url }}) | datatype | any | `xsd:string` | financial period |
 | [`ontosage:fireAssetKind`]({{ '/ontology/property/fireAssetKind/' | relative_url }}) | datatype | [`ontosage:FireSafetyAsset`]({{ '/ontology/class/FireSafetyAsset/' | relative_url }}) | `xsd:string` | fire asset kind |
 | [`ontosage:fromFloor`]({{ '/ontology/property/fromFloor/' | relative_url }}) | datatype | [`ontosage:CirculationTime`]({{ '/ontology/class/CirculationTime/' | relative_url }}) | `xsd:string` | from floor |
+| [`ontosage:functionActs`]({{ '/ontology/property/functionActs/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | acts |
+| [`ontosage:functionActsWhen`]({{ '/ontology/property/functionActsWhen/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | acts when |
+| [`ontosage:functionAskedAs`]({{ '/ontology/property/functionAskedAs/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | asked as |
+| [`ontosage:functionControlledBy`]({{ '/ontology/property/functionControlledBy/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | controlled by |
+| [`ontosage:functionInPlace`]({{ '/ontology/property/functionInPlace/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | in place |
+| [`ontosage:functionLimit`]({{ '/ontology/property/functionLimit/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | limit |
+| [`ontosage:functionReference`]({{ '/ontology/property/functionReference/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | reference |
+| [`ontosage:functionSystem`]({{ '/ontology/property/functionSystem/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | system |
 | [`ontosage:genderProvision`]({{ '/ontology/property/genderProvision/' | relative_url }}) | datatype | any | `xsd:string` | gender provision |
 | [`ontosage:grantedToRole`]({{ '/ontology/property/grantedToRole/' | relative_url }}) | datatype | [`ontosage:AccessPermission`]({{ '/ontology/class/AccessPermission/' | relative_url }}) | `xsd:string` | granted to role |
+| [`ontosage:gridCarbonIntensity`]({{ '/ontology/property/gridCarbonIntensity/' | relative_url }}) | datatype | [`brick:Building`](https://ontology.brickschema.org/1.4/#brick:Building) | `xsd:decimal` | grid electricity carbon intensity (gCO2e per kWh) |
+| [`ontosage:gridCarbonIntensitySource`]({{ '/ontology/property/gridCarbonIntensitySource/' | relative_url }}) | datatype | [`brick:Building`](https://ontology.brickschema.org/1.4/#brick:Building) | `xsd:string` | source of the grid carbon intensity |
 | [`ontosage:groundedIn`]({{ '/ontology/property/groundedIn/' | relative_url }}) | object | any | [`ontosage:SourceType`]({{ '/ontology/class/SourceType/' | relative_url }}) | grounded in |
 | [`ontosage:groupFriendly`]({{ '/ontology/property/groupFriendly/' | relative_url }}) | datatype | [`ontosage:WorkspaceProfile`]({{ '/ontology/class/WorkspaceProfile/' | relative_url }}) | `xsd:boolean` | group friendly |
 | [`ontosage:hasConfigurationPeriod`]({{ '/ontology/property/hasConfigurationPeriod/' | relative_url }}) | object | [`brick:Point`](https://ontology.brickschema.org/1.4/#brick:Point) | [`ontosage:ConfigurationPeriod`]({{ '/ontology/class/ConfigurationPeriod/' | relative_url }}) | has configuration period |
@@ -428,6 +442,7 @@ Classes that specialise a Brick class:
 | [`ontosage:hazardKind`]({{ '/ontology/property/hazardKind/' | relative_url }}) | datatype | [`ontosage:HazardControl`]({{ '/ontology/class/HazardControl/' | relative_url }}) | `xsd:string` | hazard kind |
 | [`ontosage:holdOpenDevice`]({{ '/ontology/property/holdOpenDevice/' | relative_url }}) | datatype | [`ontosage:DoorHardware`]({{ '/ontology/class/DoorHardware/' | relative_url }}) | `xsd:string` | hold-open device |
 | [`ontosage:horizonHours`]({{ '/ontology/property/horizonHours/' | relative_url }}) | datatype | [`ontosage:ForecastSkill`]({{ '/ontology/class/ForecastSkill/' | relative_url }}) | `xsd:double` | horizon (hours) |
+| [`ontosage:howItWorks`]({{ '/ontology/property/howItWorks/' | relative_url }}) | datatype | [`ontosage:BuildingFunction`]({{ '/ontology/class/BuildingFunction/' | relative_url }}) | `xsd:string` | how it works |
 | [`ontosage:immediateAction`]({{ '/ontology/property/immediateAction/' | relative_url }}) | datatype | [`ontosage:IncidentRecord`]({{ '/ontology/class/IncidentRecord/' | relative_url }}) | `xsd:string` | immediate action |
 | [`ontosage:inAudioPath`]({{ '/ontology/property/inAudioPath/' | relative_url }}) | datatype | [`ontosage:AVReadiness`]({{ '/ontology/class/AVReadiness/' | relative_url }}) | `xsd:boolean` | in audio path |
 | [`ontosage:incidentCategory`]({{ '/ontology/property/incidentCategory/' | relative_url }}) | datatype | [`ontosage:IncidentRecord`]({{ '/ontology/class/IncidentRecord/' | relative_url }}) | `xsd:string` | incident category |
@@ -460,11 +475,21 @@ Classes that specialise a Brick class:
 | [`ontosage:locatedInSpace`]({{ '/ontology/property/locatedInSpace/' | relative_url }}) | object | any | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) | located in space |
 | [`ontosage:locationText`]({{ '/ontology/property/locationText/' | relative_url }}) | datatype | [`ontosage:Amenity`]({{ '/ontology/class/Amenity/' | relative_url }}) | `xsd:string` | human-readable location |
 | [`ontosage:locationVerifiedOn`]({{ '/ontology/property/locationVerifiedOn/' | relative_url }}) | datatype | [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) | `xsd:date` | location verified on |
+| [`ontosage:measureArea`]({{ '/ontology/property/measureArea/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | area |
+| [`ontosage:measureCost`]({{ '/ontology/property/measureCost/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:decimal` | cost |
+| [`ontosage:measureCurrency`]({{ '/ontology/property/measureCurrency/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | currency |
+| [`ontosage:measureDoneOn`]({{ '/ontology/property/measureDoneOn/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:date` | done on |
+| [`ontosage:measuredSavingPerYear`]({{ '/ontology/property/measuredSavingPerYear/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:decimal` | measured saving per year |
+| [`ontosage:measurePlannedFor`]({{ '/ontology/property/measurePlannedFor/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:date` | planned for |
+| [`ontosage:measureSaves`]({{ '/ontology/property/measureSaves/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | saves |
 | [`ontosage:measuresQuantityKind`]({{ '/ontology/property/measuresQuantityKind/' | relative_url }}) | object | any | not declared | measures quantity kind |
+| [`ontosage:measureSystem`]({{ '/ontology/property/measureSystem/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | system |
+| [`ontosage:measureUnit`]({{ '/ontology/property/measureUnit/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | unit |
 | [`ontosage:meterServes`]({{ '/ontology/property/meterServes/' | relative_url }}) | object | any | not declared | meter serves |
 | [`ontosage:minAggregationSensors`]({{ '/ontology/property/minAggregationSensors/' | relative_url }}) | datatype | [`ontosage:AccessPolicy`]({{ '/ontology/class/AccessPolicy/' | relative_url }}) | `xsd:integer` | k-anonymity sensor floor |
 | [`ontosage:minAggregationSpaces`]({{ '/ontology/property/minAggregationSpaces/' | relative_url }}) | datatype | [`ontosage:AccessPolicy`]({{ '/ontology/class/AccessPolicy/' | relative_url }}) | `xsd:integer` | k-anonymity space floor |
 | [`ontosage:minimumLevel`]({{ '/ontology/property/minimumLevel/' | relative_url }}) | datatype | [`ontosage:StockItem`]({{ '/ontology/class/StockItem/' | relative_url }}) | `xsd:integer` | minimum level |
+| [`ontosage:moneySavedPerYear`]({{ '/ontology/property/moneySavedPerYear/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:decimal` | money saved per year |
 | [`ontosage:mountingHeightM`]({{ '/ontology/property/mountingHeightM/' | relative_url }}) | datatype | any | `xsd:decimal` | mounting height (m) |
 | [`ontosage:nearestVerticalRoute`]({{ '/ontology/property/nearestVerticalRoute/' | relative_url }}) | datatype | [`ontosage:WorkspaceProfile`]({{ '/ontology/class/WorkspaceProfile/' | relative_url }}) | `xsd:string` | nearest vertical route |
 | [`ontosage:networkRating`]({{ '/ontology/property/networkRating/' | relative_url }}) | datatype | [`ontosage:WorkspaceProfile`]({{ '/ontology/class/WorkspaceProfile/' | relative_url }}) | `xsd:string` | network rating |
@@ -489,6 +514,7 @@ Classes that specialise a Brick class:
 | [`ontosage:parentAsset`]({{ '/ontology/property/parentAsset/' | relative_url }}) | datatype | [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) | `xsd:string` | parent asset |
 | [`ontosage:partOfEvent`]({{ '/ontology/property/partOfEvent/' | relative_url }}) | datatype | [`ontosage:EventActivity`]({{ '/ontology/class/EventActivity/' | relative_url }}) | `xsd:string` | part of event |
 | [`ontosage:patrolCircuit`]({{ '/ontology/property/patrolCircuit/' | relative_url }}) | datatype | [`ontosage:PatrolCheckpoint`]({{ '/ontology/class/PatrolCheckpoint/' | relative_url }}) | `xsd:string` | patrol circuit |
+| [`ontosage:paybackYears`]({{ '/ontology/property/paybackYears/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:decimal` | payback time in years |
 | [`ontosage:periodLocation`]({{ '/ontology/property/periodLocation/' | relative_url }}) | object | [`ontosage:ConfigurationPeriod`]({{ '/ontology/class/ConfigurationPeriod/' | relative_url }}) | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) | location during period |
 | [`ontosage:permitKind`]({{ '/ontology/property/permitKind/' | relative_url }}) | datatype | [`ontosage:Permit`]({{ '/ontology/class/Permit/' | relative_url }}) | `xsd:string` | permit kind |
 | [`ontosage:physicalMax`]({{ '/ontology/property/physicalMax/' | relative_url }}) | datatype | [`ontosage:Measurand`]({{ '/ontology/class/Measurand/' | relative_url }}) | not declared | physical maximum |
@@ -547,12 +573,14 @@ Classes that specialise a Brick class:
 | [`ontosage:routeTo`]({{ '/ontology/property/routeTo/' | relative_url }}) | datatype | [`ontosage:AccessibleRoute`]({{ '/ontology/class/AccessibleRoute/' | relative_url }}) | `xsd:string` | route to |
 | [`ontosage:routeToSpace`]({{ '/ontology/property/routeToSpace/' | relative_url }}) | object | any | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) | route to space |
 | [`ontosage:samplingIntervalS`]({{ '/ontology/property/samplingIntervalS/' | relative_url }}) | datatype | any | `xsd:integer` | sampling interval (s) |
+| [`ontosage:savingMeasuredHow`]({{ '/ontology/property/savingMeasuredHow/' | relative_url }}) | datatype | [`ontosage:SavingMeasure`]({{ '/ontology/class/SavingMeasure/' | relative_url }}) | `xsd:string` | measured how |
 | [`ontosage:scheduleKind`]({{ '/ontology/property/scheduleKind/' | relative_url }}) | datatype | [`ontosage:ServiceSchedule`]({{ '/ontology/class/ServiceSchedule/' | relative_url }}) | `xsd:string` | schedule kind |
 | [`ontosage:scopeSpaces`]({{ '/ontology/property/scopeSpaces/' | relative_url }}) | datatype | [`ontosage:AccessPolicy`]({{ '/ontology/class/AccessPolicy/' | relative_url }}) | `xsd:string` | space scope |
 | [`ontosage:seasonalChangeover`]({{ '/ontology/property/seasonalChangeover/' | relative_url }}) | datatype | [`ontosage:OperatingRegime`]({{ '/ontology/class/OperatingRegime/' | relative_url }}) | `xsd:string` | seasonal changeover |
 | [`ontosage:seatCount`]({{ '/ontology/property/seatCount/' | relative_url }}) | datatype | [`ontosage:WorkspaceProfile`]({{ '/ontology/class/WorkspaceProfile/' | relative_url }}) | `xsd:integer` | seat count |
 | [`ontosage:seatedRests`]({{ '/ontology/property/seatedRests/' | relative_url }}) | datatype | [`ontosage:AccessibleRoute`]({{ '/ontology/class/AccessibleRoute/' | relative_url }}) | `xsd:integer` | seated rests |
 | [`ontosage:sensoryLevel`]({{ '/ontology/property/sensoryLevel/' | relative_url }}) | datatype | any | `xsd:string` | sensory level |
+| [`ontosage:seriesAuthorityRank`]({{ '/ontology/property/seriesAuthorityRank/' | relative_url }}) | datatype | any | `xsd:integer` | series authority rank |
 | [`ontosage:servedByDepartment`]({{ '/ontology/property/servedByDepartment/' | relative_url }}) | datatype | [`ontosage:StakeholderGroup`]({{ '/ontology/class/StakeholderGroup/' | relative_url }}) | `xsd:string` | served by department |
 | [`ontosage:servedByLift`]({{ '/ontology/property/servedByLift/' | relative_url }}) | datatype | any | `xsd:string` | served by lift |
 | [`ontosage:servedByPoint`]({{ '/ontology/property/servedByPoint/' | relative_url }}) | object | [`ontosage:ServedZone`]({{ '/ontology/class/ServedZone/' | relative_url }}) | [`brick:Point`](https://ontology.brickschema.org/1.4/#brick:Point) | served by point |
@@ -612,6 +640,7 @@ Classes that specialise a Brick class:
 | [`ontosage:usageFee`]({{ '/ontology/property/usageFee/' | relative_url }}) | datatype | [`ontosage:Capability`]({{ '/ontology/class/Capability/' | relative_url }}) | `xsd:string` | usage fee |
 | [`ontosage:usedFor`]({{ '/ontology/property/usedFor/' | relative_url }}) | datatype | [`ontosage:StockItem`]({{ '/ontology/class/StockItem/' | relative_url }}) | `xsd:string` | used for |
 | [`ontosage:utilityKind`]({{ '/ontology/property/utilityKind/' | relative_url }}) | datatype | [`ontosage:Tariff`]({{ '/ontology/class/Tariff/' | relative_url }}) | `xsd:string` | utility |
+| [`ontosage:validForMonths`]({{ '/ontology/property/validForMonths/' | relative_url }}) | datatype | [`ontosage:CompetencyRecord`]({{ '/ontology/class/CompetencyRecord/' | relative_url }}) | `xsd:integer` | valid for months |
 | [`ontosage:valueBand`]({{ '/ontology/property/valueBand/' | relative_url }}) | datatype | [`ontosage:AssetEngineeringProfile`]({{ '/ontology/class/AssetEngineeringProfile/' | relative_url }}) | `xsd:string` | value band |
 | [`ontosage:varianceCause`]({{ '/ontology/property/varianceCause/' | relative_url }}) | datatype | [`ontosage:CostLine`]({{ '/ontology/class/CostLine/' | relative_url }}) | `xsd:string` | variance cause |
 | [`ontosage:visitorEntrance`]({{ '/ontology/property/visitorEntrance/' | relative_url }}) | datatype | [`ontosage:PublicEvent`]({{ '/ontology/class/PublicEvent/' | relative_url }}) | `xsd:string` | visitor entrance |
@@ -637,9 +666,9 @@ Classes that specialise a Brick class:
 | [Answer source types]({{ '/ontology/vocabulary/source-types/' | relative_url }}) | 8 | members of `ontosage:SourceType` |
 | [Capability categories]({{ '/ontology/vocabulary/capability-categories/' | relative_url }}) | 7 | members of `skos:Concept` |
 | [HBCO concepts]({{ '/ontology/vocabulary/hbco-concepts/' | relative_url }}) | 103 | lay-term concepts mapped to Brick classes |
-| [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }}) | 30 | quantity kinds with physical and typical ranges |
+| [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }}) | 34 | quantity kinds with physical and typical ranges |
 | [SHACL shapes]({{ '/ontology/vocabulary/shacl-shapes/' | relative_url }}) | 3 | validation shapes |
-| [Record document mappings]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}) | 38 | YAML lifting rules for record documents |
+| [Record document mappings]({{ '/ontology/vocabulary/record-document-mappings/' | relative_url }}) | 41 | YAML lifting rules for record documents |
 <!-- END GENERATED: vocabularies -->
 
 ## Regenerating these pages

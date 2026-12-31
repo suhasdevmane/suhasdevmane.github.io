@@ -241,11 +241,19 @@ def run_toolkit(base: str) -> int:
         assert out.name == OUT_DIR_NAME and out.parent == gor.SITE_ROOT
         shutil.rmtree(out)
     out.mkdir()
+    # Written inside the container first: sh:Rule and sh:rule are two pages there, and one file on
+    # Windows. apart.js gives the second a name of its own before the pages come out.
+    steps = (
+        "mkdir /tmp/site && node /opt/rdf-toolkit/packages/cli/dist/main.js make site"
+        ' --project /project --output /tmp/site --base "$0"'
+        ' && node /tools/apart.js /tmp/site "$0" && cp -r /tmp/site/. /out/'
+    )
     cmd = [
         "docker", "run", "--rm",
         "-v", f"{PROJECT_DIR.as_posix()}:/project:ro",
+        "-v", f"{TOOLS.as_posix()}:/tools:ro",
         "-v", f"{out.as_posix()}:/out",
-        IMAGE, "make", "site", "--project", "/project", "--output", "/out", "--base", base,
+        "--entrypoint", "sh", IMAGE, "-c", steps, base,
     ]
     return subprocess.call(cmd)
 

@@ -131,6 +131,8 @@ OntoSage properties whose domain or range is a Brick class:
 | [`ontosage:configurationOf`]({{ '/ontology/property/configurationOf/' | relative_url }}) | object | [`ontosage:ConfigurationPeriod`]({{ '/ontology/class/ConfigurationPeriod/' | relative_url }}) | [`brick:Point`](https://ontology.brickschema.org/1.4/#brick:Point) |
 | [`ontosage:coversAsset`]({{ '/ontology/property/coversAsset/' | relative_url }}) | object | [`ontosage:IntervalRecord`]({{ '/ontology/class/IntervalRecord/' | relative_url }}) | [`brick:Equipment`](https://ontology.brickschema.org/1.4/#brick:Equipment) |
 | [`ontosage:environmentalBoundary`]({{ '/ontology/property/environmentalBoundary/' | relative_url }}) | object | any | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) |
+| [`ontosage:gridCarbonIntensity`]({{ '/ontology/property/gridCarbonIntensity/' | relative_url }}) | datatype | [`brick:Building`](https://ontology.brickschema.org/1.4/#brick:Building) | `xsd:decimal` |
+| [`ontosage:gridCarbonIntensitySource`]({{ '/ontology/property/gridCarbonIntensitySource/' | relative_url }}) | datatype | [`brick:Building`](https://ontology.brickschema.org/1.4/#brick:Building) | `xsd:string` |
 | [`ontosage:hasConfigurationPeriod`]({{ '/ontology/property/hasConfigurationPeriod/' | relative_url }}) | object | [`brick:Point`](https://ontology.brickschema.org/1.4/#brick:Point) | [`ontosage:ConfigurationPeriod`]({{ '/ontology/class/ConfigurationPeriod/' | relative_url }}) |
 | [`ontosage:locatedIn`]({{ '/ontology/property/locatedIn/' | relative_url }}) | object | [`ontosage:Capability`]({{ '/ontology/class/Capability/' | relative_url }}) | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) |
 | [`ontosage:locatedInSpace`]({{ '/ontology/property/locatedInSpace/' | relative_url }}) | object | any | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) |
@@ -144,7 +146,7 @@ OntoSage properties whose domain or range is a Brick class:
 | [`ontosage:servesSpace`]({{ '/ontology/property/servesSpace/' | relative_url }}) | object | [`ontosage:ServedZone`]({{ '/ontology/class/ServedZone/' | relative_url }}) | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) |
 | [`ontosage:zoneId`]({{ '/ontology/property/zoneId/' | relative_url }}) | datatype | [`brick:Location`](https://ontology.brickschema.org/1.4/#brick:Location) | `xsd:string` |
 
-`ontology/measurand_kinds.ttl` also states, with [`ontosage:measuresQuantityKind`]({{ '/ontology/property/measuresQuantityKind/' | relative_url }}), which measurand 61 Brick sensor and meter classes measure (see [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }})). These are statements about Brick classes, made in OntoSage's namespace; the Brick file itself is not edited.
+`ontology/measurand_kinds.ttl` also states, with [`ontosage:measuresQuantityKind`]({{ '/ontology/property/measuresQuantityKind/' | relative_url }}), which measurand 65 Brick sensor and meter classes measure (see [Measurands]({{ '/ontology/vocabulary/measurands/' | relative_url }})). These are statements about Brick classes, made in OntoSage's namespace; the Brick file itself is not edited.
 <!-- END GENERATED: alignment -->
 
 ## What each ontology file adds
