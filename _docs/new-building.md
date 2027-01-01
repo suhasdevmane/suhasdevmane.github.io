@@ -85,8 +85,9 @@ On macOS and Linux the command may be `python3` instead of `python`.
 
 **The language model.** The new building uses the model that another building on this computer already
 uses. If there is none, it uses Ollama on this computer, so run `ollama pull gpt-oss:20b` once. If the
-model does not answer, **Get started** says so at the top. To choose another, open **AI & Models**, pick
-it, press **Test connection**, then **Save to .env** and **Restart service**.
+model does not answer, **Get started** says so at the top. To use another, open **AI & Models**, press
+**+ Add a model**, then **Try it**, **Save**, **Use this one** and **Restart service**
+([step by step]({{ '/docs/language-models/' | relative_url }})).
 
 If OntoSage is running already, the console writes these commands for you: **Get started**, then
 **Start another building**.

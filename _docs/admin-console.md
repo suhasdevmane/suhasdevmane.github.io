@@ -263,10 +263,17 @@ listed in [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}).
 
 ### AI & Models
 
-The language model that reads questions and writes answers: Ollama on this computer, any service that speaks
-the OpenAI protocol, Ollama Cloud or OpenAI. **Fetch** lists the models that are there, and **Test
-connection** tries it. Save, then restart. The second card is the model for searching documents by
-meaning; after a change of that one the documents have to be indexed again.
+The language models that are set up, which one answers, and which one stands in when it cannot be reached.
+**+ Add a model** connects one: Ollama on this computer, a server of your own, or a hosted service with a
+key. **Try it** asks it a question that has to be looked up. **Use this one** changes to it after a restart,
+and the same button on the earlier model changes back. All of it, step by step:
+[Choose a language model]({{ '/docs/language-models/' | relative_url }}).
+
+![The AI and Models page]({{ '/assets/images/screenshots/console-models.png' | relative_url }})
+*Two models are set up. One answers, the other stands in.*
+
+**Search by meaning** is a smaller model that finds the document a question is about. After a change of
+that one the documents have to be indexed again.
 
 ### Settings (.env)
 

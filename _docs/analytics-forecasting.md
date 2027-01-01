@@ -239,19 +239,32 @@ by the registered tariff (`services/utility_cost.py`):
 2. The quantity is mapped to a utility: water (litres or cubic metres), gas, or electricity
    (kWh).
 3. Exactly one `ontosage:Tariff` of that utility must cover the **whole** period
-   (`ontosage:effectiveFrom` to `ontosage:effectiveTo`). If none does, or two do, no cost is
-   stated. A neighbouring year's rate is never borrowed.
+   (`ontosage:effectiveFrom` to `ontosage:effectiveTo`). The newest tariff goes on past its end
+   until the next one is entered, and the answer then says that it is the last rate on record and
+   when it ended. A period that runs from one recorded tariff into another, or that lies before the
+   first, gets no cost.
 4. Consumption is converted to the unit the rate is charged per (`ontosage:rateUnit`: litres to
    cubic metres, Wh or MWh to kWh). A unit that cannot be converted gets no figure.
 5. Cost = consumption x `ontosage:unitRate` + `ontosage:standingCharge` x days covered. The
    sentence names the tariff, its rate and its provider, and says rates exclude VAT.
 
+Three more questions are worked out from the same tariff:
+
+- **What a floor costs.** Floors ranked by their own meters get a cost each, without the building's
+  standing charge.
+- **What a coming week, month, quarter or year will cost.** The average day of the last four weeks,
+  times the days of that period, plus the standing charge. The answer says that it is an estimate.
+- **What a device costs to run.** "A 2 kW heater for five hours" is 10 kWh at the recorded rate.
+
+To change the rates, enter the new ones in the console, on **Records**. They count from their start
+date, and older periods keep the rate they had.
+
 ```mermaid
-%% caption: Utility cost is metered consumption times the one tariff that covers the whole period. With no such tariff, or two, no cost is stated.
+%% caption: Utility cost is metered consumption times the one tariff that covers the whole period. The newest tariff goes on until the next is entered. With no tariff, or two, no cost is stated.
 flowchart TD
     Q(["How much did the water<br/>cost last week?"]):::user --> M[("Metered total<br/>for the period")]:::store
     M --> U["Map to a utility<br/>water, gas, electricity"]
-    U --> T{"Exactly one ontosage:Tariff<br/>covers the whole period?"}:::check
+    U --> T{"One ontosage:Tariff covers<br/>the whole period, or is the<br/>newest and goes on?"}:::check
     T -- "none, or two" --> NO(["No cost stated;<br/>the missing source is named"]):::stop
     T -- yes --> C{"Units convert to<br/>the rate unit?"}:::check
     C -- no --> NO

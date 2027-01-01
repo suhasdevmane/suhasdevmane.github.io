@@ -107,8 +107,8 @@ flowchart LR
 ## Minimum settings before first boot
 
 ```bash
-# Language model: choose one (see "Model provider" below)
-MODEL_PROVIDER=local                 # local | openai | cloud | hosted
+# Language model: Ollama on this computer. Others are chosen in the console, on AI & Models
+MODEL_PROVIDER=local                 # local | hosted
 EMBEDDING_PROVIDER=local             # local | openai
 
 # Secrets that STRICT_SECRETS refuses to boot on while they hold a default or CHANGE-ME value
@@ -144,6 +144,7 @@ example, may run `ARBITER_V2_ROUTING=live` and `DATASOURCE_TOGGLES_ENABLED=true`
 | Flag | Default | Effect |
 |---|---|---|
 | `AGENT_FIRST_ENABLED` and the other `AGENT_*` settings | `false` | The model looks things up in the building's data before a lane is asked. On for a building whose `.env` was made by `scripts/new_building.py` or `scripts/use_building.py`. All of them are listed in [Looking Things Up]({{ '/docs/lookups/' | relative_url }}#turn-it-on-for-a-building). |
+| `ONE_ENGINE_ENABLED` | `false` | With `AGENT_FIRST_ENABLED`: every question is looked up, whatever it was classified as. The program itself keeps orders, reports, alerts, files, charts and refusals ([the list]({{ '/docs/lookups/' | relative_url }}#what-stays-with-the-program)). On for a new building. |
 | `COREFERENCE_REWRITE_ENABLED` | `true` | Rewrites a follow-up ("and humidity there?") into a standalone question before classification. |
 | `MULTI_INTENT_ENABLED` | `true` | Splits a compound question into parts and answers each. Needs at least `MULTI_INTENT_MIN_LENGTH` characters (50). |
 | `REFERENT_VALIDATION_ENABLED` | `true` | Checks that a named room, zone, floor or sensor exists in the graph before a data lane answers. Turning it off permits answers about places that do not exist. |
@@ -184,12 +185,12 @@ Secret defaults are not reproduced here: each shipped default is refused by `STR
 
 ### Model provider
 
-`MODEL_PROVIDER` and `EMBEDDING_PROVIDER` are chosen independently. Code reaches models only
-through `llm_manager` and these settings.
+`MODEL_PROVIDER` and `EMBEDDING_PROVIDER` are chosen independently. The console writes these settings when
+a model is chosen there: [Choose a language model]({{ '/docs/language-models/' | relative_url }}).
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `MODEL_PROVIDER` | `hosted` | `local` (Ollama), `openai` (OpenAI API), `cloud` (Ollama Cloud) or `hosted` (an OpenAI-compatible GPU gateway). The shipped templates also select `hosted`, which needs a gateway you can reach; on your own machine choose `local`, `openai` or `cloud`. With `openai` and no `OPENAI_API_KEY`, the orchestrator falls back to `local`. |
+| `MODEL_PROVIDER` | `hosted` | `hosted`: any service that speaks the OpenAI protocol, your own or a company's. `local`: Ollama by its own protocol. The compose file falls back to `local` when it is unset. `openai` (OpenAI API) and `cloud` (Ollama Cloud) are older values that still work; with `openai` and no `OPENAI_API_KEY`, the orchestrator falls back to `local`. |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama endpoint. The compose file defaults it to `http://host.docker.internal:11434`, a native Ollama on the Docker host. |
 | `OLLAMA_MODEL` | `gpt-oss:20b` | Local model. It must already be pulled (`ollama pull gpt-oss:20b`). About 16 GB of GPU memory keeps it fully on the GPU. |
 | `OLLAMA_NUM_CTX` (env) | `8192` | Context window passed to Ollama. `.env.example` sets `16384`, which avoids empty completions on long prompts. |
@@ -203,15 +204,19 @@ through `llm_manager` and these settings.
 | `OPENAI_MODEL` | `o3-mini` | OpenAI model for longer tasks (analytics, reports). The compose file defaults it to `gpt-4o-mini` when `.env` is silent. |
 | `OPENAI_MODEL_FAST` | `gpt-4o-mini` | OpenAI model for short, frequent calls (classification, rewriting). |
 | `OPENAI_TEMPERATURE` | `0.1` | Sampling temperature. |
-| `HOSTED_LLM_BASE_URL` | a private gateway | OpenAI-compatible endpoint for `hosted`. Set your own. |
-| `HOSTED_LLM_API_KEY` | empty | Key for the hosted gateway; required for `hosted`. |
-| `HOSTED_LLM_MODEL` | `gpt-oss:20b` | Model served by the gateway. |
+| `HOSTED_LLM_BASE_URL` | empty | Address of the model for `hosted`, such as `https://api.openai.com/v1`. |
+| `HOSTED_LLM_API_KEY` | empty | Key of the service. For a server of your own that asks for none, write `no-key-needed`: with `hosted` it may not be empty. |
+| `HOSTED_LLM_MODEL` | `gpt-oss:20b` | Name of the model at that service. |
 | `HOSTED_LLM_TIMEOUT_S` | `660` | Deadline per hosted request, queue time included. |
 | `HOSTED_LLM_MAX_CONCURRENCY` | `4` | Hosted requests kept in flight at once. |
 | `HOSTED_PIPELINE_CONCURRENCY` | `4` | Chat turns run at once on the hosted gateway (a local model runs one at a time). |
 | `HOSTED_LLM_MAX_TOKENS` | `4096` | Token budget floor per hosted call (reasoning plus visible text). |
 | `HOSTED_PROBE_TTL_S`, `HOSTED_PROBE_TIMEOUT_S` (env) | `20`, `5` | Reachability probe for the gateway, so a dead link is refused quickly. |
-| `HOSTED_BLIP_S` (env) | `60` | An outage younger than this is waited out once; an older one fails at once. |
+| `HOSTED_BLIP_S` (env) | `60` | An outage younger than this is waited out once; an older one goes to the model that stands in, or fails at once. |
+| `HOSTED_BUSY_S` (env) | `120` | A server that answered within this many seconds and is slow to answer the probe is taken for busy, not gone. |
+| `SAVED_MODEL_<n>_NAME`, `_SERVICE`, `_URL`, `_MODEL`, `_API_KEY`, `_AT_ONCE` | none | The models on the **AI & Models** page, numbered from 1. |
+| `SAVED_MODEL_STAND_IN` | empty | The number of the one that stands in. |
+| `MODEL_TUNNEL_TO`, `_PORT`, `_KEY_FILE`, `_HOST_KEY`; `COMPOSE_PROFILES=model-tunnel` | none, `18100`, none, none | A model server that is reached through SSH: who and where, its port, your SSH key file, the server's public key. |
 
 ### Model calls: timeouts and retries
 

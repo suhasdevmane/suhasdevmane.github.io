@@ -93,7 +93,7 @@ flowchart TB
 | **A lane for every question** | Each question is also classified into one of about forty intents with a lane built for it: comparisons, forecasts, ranking spaces, floor plans, report intake and others. The lane answers when the lookups do not, and always when lookups are off. See [Answer lanes]({{ '/docs/answer-lanes/' | relative_url }}). |
 | **Lay terms to Brick classes** | "Stuffy", "too warm" or "noisy" resolve to the right quantity. Experts can still use Brick class names and the SPARQL browser. |
 | **Several databases per building** | Each sensor's `ref:storedAt` picks the connection that holds its readings, so one building can mix stores. The bundled `bldg3` uses MySQL and PostgreSQL; `bldg2` adds TimescaleDB and Cassandra. |
-| **Local or hosted models** | The language model can be local Ollama (`gpt-oss:20b` by default), OpenAI, Ollama Cloud or an OpenAI-compatible gateway; embeddings are chosen separately. |
+| **Local or hosted models** | The language model runs in Ollama on your computer, on a server of your own, or at a hosted service, and is [chosen in the console]({{ '/docs/language-models/' | relative_url }}); embeddings are chosen separately. |
 | **Role-based access** | Six roles and 22 permissions gate every data and admin endpoint. Personas change how an answer is framed, never what a person may see. See [Security & RBAC]({{ '/docs/security-rbac/' | relative_url }}). |
 | **One command to start** | `docker compose up -d` brings up the stack once a building is activated. A new building keeps its readings in a database that comes with it; the bundled buildings expect a MySQL server on the host. See [Quick start]({{ '/docs/quickstart/' | relative_url }}). |
 

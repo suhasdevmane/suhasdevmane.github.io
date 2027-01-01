@@ -19,7 +19,9 @@ Paths below are relative to the `orchestrator/` package unless they start with `
 
 > **Two ways of answering.** A building made with `scripts/new_building.py` lets the model look things up
 > in the building's own data first, between steps 7 and 8 below, and asks the lane only when that gives no
-> answer that passes its checks. The bundled buildings start with this off. It has its own page:
+> answer that passes its checks. It does so for every question, whatever step 5 took it for; only
+> [what is no question]({{ '/docs/lookups/' | relative_url }}#what-stays-with-the-program) stays with the program.
+> The bundled buildings start with this off. It has its own page:
 > [Looking Things Up]({{ '/docs/lookups/' | relative_url }}).
 
 ## The short version

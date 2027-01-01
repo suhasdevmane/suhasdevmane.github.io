@@ -103,7 +103,7 @@ The script has filled in every password and set the language model to Ollama on 
 |---|---|
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Note them: this is your account for the console, and the password opens the chat too |
 | `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | Use them in step 3, or put in the ones your MySQL has already |
-| `MODEL_PROVIDER` | `local` is Ollama with `OLLAMA_MODEL=gpt-oss:20b`. For another service set `openai` with `OPENAI_API_KEY`, or `cloud` with `OLLAMA_CLOUD_API_KEY`. It can be changed later on the console's **AI & Models** page |
+| `MODEL_PROVIDER` | `local` is Ollama with `OLLAMA_MODEL=gpt-oss:20b`. Another model is chosen later, on the console's **AI & Models** page ([step by step]({{ '/docs/language-models/' | relative_url }})) |
 
 If you copy a template by hand instead, replace every `CHANGE-ME` value: with
 `STRICT_SECRETS=true` the orchestrator refuses to start while one remains. A hand-made copy also

@@ -46,8 +46,8 @@ flowchart TB
 
 The model never sees a password or a connection to a database. It fills in the arguments of a lookup (a
 place, a quantity, a period) and the program does the reading and the arithmetic: averages, totals,
-differences and rankings are worked out in code. One question gets at most six lookups; after that the
-model has to answer from what it holds.
+differences and rankings are worked out in code. One question gets at most six lookups, or up to ten when
+the model asks for several at once; after that it has to answer from what it holds.
 
 ## The lookups
 
@@ -123,6 +123,28 @@ A rule can also ask for a figure to rest on at least a certain number of sensors
 counts of people and similar series, so that no one person can be picked out. A room with a single people
 counter is then refused, and the answer says that this is the reason.
 
+## What stays with the program
+
+With `ONE_ENGINE_ENABLED`, every question about the building is answered by looking things up, whatever
+lane it was classified as. The program itself decides only what is not one:
+
+| A message that | What happens |
+|---|---|
+| Orders a system to do something ("open the windows") | Declined, or passed to a person for approval, as the building's settings say |
+| Reports a fault, a complaint or an idea | Filed as a report, with its number |
+| Sets, lists or stops an alert, or a preference such as "my office" | Done, and confirmed |
+| Asks for a file, a chart, a floor plan or a forecast | Made by the part that makes them |
+| Asks about one person, or about something the role may not see | Refused, with the reason |
+| Names a room, floor or machine that the building does not have | Told so |
+| Is a greeting or small talk | Answered without a lookup |
+
+Three kinds of question still go to their lane first, because the two ways have not been compared on them:
+whether a room is ready for something about to happen in it, when a room was last comfortable, and which of
+two records that disagree is right. The other lanes answer when the lookups find nothing that passes the
+checks. How this was
+tried out before it was switched on is on
+[The Models We Tried]({{ '/docs/model-results/' | relative_url }}#one-engine).
+
 ## Turn it on for a building
 
 `scripts/new_building.py` writes these values into the `.env` of a new building, and
@@ -136,7 +158,8 @@ from **Services**.
 | `AGENT_FIRST_EARLY` | `true` | `false` | Start looking while the question is still being classified. |
 | `AGENT_FIRST_NO_WAIT` | `true` | `false` | Send an accepted answer without waiting for the classification, when no rule claims the question for another lane. |
 | `AGENT_FIRST_TIME_LIMIT_S` | `140` | `90` | Seconds before the lane is asked instead. Keep it below `REQUEST_TIMEOUT_SECS`. |
-| `AGENT_FIRST_LANES` | (not set) | twelve lanes | The lanes that are asked after the lookups rather than before. |
+| `ONE_ENGINE_ENABLED` | `true` | `false` | Every question about the building is looked up, whatever lane it was classified as ([what stays with the program](#what-stays-with-the-program)). |
+| `AGENT_FIRST_LANES` | (not set) | twelve lanes | The lanes that are asked after the lookups rather than before. With `ONE_ENGINE_ENABLED` on, the list makes no difference. |
 | `AGENT_SEARCH_BY_MEANING` | `true` | `false` | Adds `search_everything`. Its index is built in the background at the first start. |
 | `AGENT_FOLLOW_UPS_IN_FULL` | `true` | `false` | Says a short follow-up in full before looking anything up. |
 | `AGENT_DRAWS` | `true` | `false` | Charts and downloadable files made from the lookups' own results. |
@@ -146,8 +169,9 @@ from **Services**.
 | `SECOND_ATTEMPT_ENABLED` | (not set) | `false` | Uses the lookups only after a lane has failed to answer. An alternative to `AGENT_FIRST_ENABLED`. |
 
 The model has to support tool calls. `gpt-oss:20b`, which the setup suggests for a computer with a
-16 GB graphics card, does. On the console's **AI & Models** page, **Test connection** shows whether the
-chosen model answers.
+16 GB graphics card, does, and so does `qwen3.8:27b`, which gave better answers
+([results]({{ '/docs/model-results/' | relative_url }})). On the console's **AI & Models** page, **Try it** has the model make a lookup and answer
+from it.
 
 ## Where it is in the code
 

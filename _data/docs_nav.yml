@@ -59,8 +59,10 @@
 - title: Run and operate
   key: operate
   icon: fa-cogs
-  blurb: Services, settings and access control.
+  blurb: The language model, services, settings and access control.
   items:
+    - url: /docs/language-models/
+    - url: /docs/model-results/
     - url: /docs/architecture/
     - url: /docs/configuration/
     - url: /docs/security-rbac/

@@ -322,8 +322,18 @@ through `orchestrator/llm_manager.py`. Two settings are independent of each othe
 
 | Setting | Values | Notes |
 |---|---|---|
-| `MODEL_PROVIDER` | `local`, `hosted`, `cloud`, `openai` | `local` is Ollama (`OLLAMA_BASE_URL`, `OLLAMA_MODEL`, default `gpt-oss:20b`). `hosted` is any OpenAI-compatible endpoint (`HOSTED_LLM_BASE_URL`, `HOSTED_LLM_MODEL`). `cloud` is Ollama Cloud (`OLLAMA_CLOUD_MODEL`). `openai` is the OpenAI API (`OPENAI_MODEL`). The compose file falls back to `local` when the variable is unset. |
+| `MODEL_PROVIDER` | `hosted`, `local` | `hosted` is any service that speaks the OpenAI protocol: a server of your own or a company's (`HOSTED_LLM_BASE_URL`, `HOSTED_LLM_MODEL`). `local` is Ollama by its own protocol (`OLLAMA_BASE_URL`, `OLLAMA_MODEL`, default `gpt-oss:20b`). `openai` and `cloud` are older values that still work. |
 | `EMBEDDING_PROVIDER` | `local`, `openai` | `local` uses `BAAI/bge-large-en-v1.5` (1024 dimensions) inside the image; `openai` uses `text-embedding-3-small` (1536). |
+
+The console's **AI & Models** page writes the first of these ([how]({{ '/docs/language-models/' | relative_url }})). Around the model in use:
+
+| Part | File | What it does |
+|---|---|---|
+| Saved models | `services/saved_models.py`, `admin_models.py` | The models an owner has set up, kept in `.env` as `SAVED_MODEL_<n>_*` |
+| Stand-in | `llm_manager.py` | A second model that answers while the chosen one is gone, keeps failing or has no credit |
+| Dialect | `services/model_dialect.py` | Settings a service refuses are learnt from its refusal and left out from then on |
+| Check | `services/model_check.py` | Tries a model with a question that has to be looked up |
+| Services | `config/model_services.yaml` | Address, key and protocol of each service |
 
 Changing the chat model needs no re-indexing. Changing the embedding provider changes the vector
 width; the boot check drops and rebuilds the document and floor-plan collections and reports
